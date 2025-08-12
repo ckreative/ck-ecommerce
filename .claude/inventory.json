@@ -1,0 +1,5660 @@
+{
+  "timestamp": "2025-08-12T18:20:32.057Z",
+  "backend": {
+    "models": [
+      {
+        "file": "app/Models/User.php",
+        "type": "model",
+        "namespace": "App\\Models",
+        "className": "User",
+        "fullName": "App\\Models\\User",
+        "methods": [
+          "organizations",
+          "shops",
+          "currentOrganization",
+          "currentShop",
+          "isSuperAdmin",
+          "hasOrganizationAccess",
+          "hasShopAccess",
+          "hasPermission",
+          "hasRole",
+          "permissions",
+          "roles"
+        ],
+        "traits": [
+          "Illuminate\\Contracts\\Auth\\MustVerifyEmail",
+          "App\\Traits\\HasUuid",
+          "Illuminate\\Database\\Eloquent\\Factories\\HasFactory",
+          "Illuminate\\Notifications\\Notifiable"
+        ],
+        "implements": [],
+        "extends": "Authenticatable"
+      },
+      {
+        "file": "app/Models/ShopUser.php",
+        "type": "model",
+        "namespace": "App\\Models",
+        "className": "ShopUser",
+        "fullName": "App\\Models\\ShopUser",
+        "methods": [],
+        "traits": [
+          "App\\Traits\\HasUuid",
+          "Illuminate\\Database\\Eloquent\\Model",
+          "Illuminate\\Database\\Eloquent\\Relations\\Pivot",
+          "HasUuid"
+        ],
+        "implements": [],
+        "extends": "Pivot"
+      },
+      {
+        "file": "app/Models/Shop.php",
+        "type": "model",
+        "namespace": "App\\Models",
+        "className": "Shop",
+        "fullName": "App\\Models\\Shop",
+        "methods": [
+          "getRouteKeyName",
+          "organization",
+          "users",
+          "isMiniShop",
+          "userHasRole",
+          "addUser",
+          "removeUser",
+          "updateUserRole",
+          "managers",
+          "staff"
+        ],
+        "traits": [
+          "App\\Traits\\HasUuid",
+          "Illuminate\\Database\\Eloquent\\Factories\\HasFactory",
+          "Illuminate\\Database\\Eloquent\\Model"
+        ],
+        "implements": [],
+        "extends": "Model"
+      },
+      {
+        "file": "app/Models/Role.php",
+        "type": "model",
+        "namespace": "App\\Models",
+        "className": "Role",
+        "fullName": "App\\Models\\Role",
+        "methods": [
+          "permissions",
+          "users"
+        ],
+        "traits": [
+          "App\\Traits\\HasUuid",
+          "Illuminate\\Database\\Eloquent\\Factories\\HasFactory",
+          "Illuminate\\Database\\Eloquent\\Model",
+          "Illuminate\\Database\\Eloquent\\Relations\\BelongsToMany"
+        ],
+        "implements": [],
+        "extends": "Model"
+      },
+      {
+        "file": "app/Models/Product.php",
+        "type": "model",
+        "namespace": "App\\Models",
+        "className": "Product",
+        "fullName": "App\\Models\\Product",
+        "methods": [
+          "organization",
+          "shop",
+          "category",
+          "categories",
+          "primaryCategory",
+          "designs",
+          "orderItems",
+          "creator",
+          "updater",
+          "archiver",
+          "scopeActive",
+          "scopeArchived",
+          "scopeInStock",
+          "scopeLowStock",
+          "scopeByOrganization",
+          "scopeByShop",
+          "archive",
+          "unarchive",
+          "decrementStock",
+          "incrementStock",
+          "isInStock",
+          "isLowStock",
+          "getRouteKeyName",
+          "getFeaturedImageUrlAttribute",
+          "getFormattedPriceAttribute",
+          "getStockStatusAttribute"
+        ],
+        "traits": [
+          "App\\Traits\\HasUuid",
+          "Illuminate\\Database\\Eloquent\\Model",
+          "Illuminate\\Database\\Eloquent\\Relations\\BelongsTo",
+          "Illuminate\\Database\\Eloquent\\Relations\\BelongsToMany",
+          "Illuminate\\Database\\Eloquent\\Relations\\HasMany",
+          "Illuminate\\Database\\Eloquent\\SoftDeletes"
+        ],
+        "implements": [],
+        "extends": "Model"
+      },
+      {
+        "file": "app/Models/Permission.php",
+        "type": "model",
+        "namespace": "App\\Models",
+        "className": "Permission",
+        "fullName": "App\\Models\\Permission",
+        "methods": [
+          "roles",
+          "users"
+        ],
+        "traits": [
+          "App\\Traits\\HasUuid",
+          "Illuminate\\Database\\Eloquent\\Factories\\HasFactory",
+          "Illuminate\\Database\\Eloquent\\Model",
+          "Illuminate\\Database\\Eloquent\\Relations\\BelongsToMany"
+        ],
+        "implements": [],
+        "extends": "Model"
+      },
+      {
+        "file": "app/Models/OrganizationUser.php",
+        "type": "model",
+        "namespace": "App\\Models",
+        "className": "OrganizationUser",
+        "fullName": "App\\Models\\OrganizationUser",
+        "methods": [],
+        "traits": [
+          "App\\Traits\\HasUuid",
+          "Illuminate\\Database\\Eloquent\\Model",
+          "Illuminate\\Database\\Eloquent\\Relations\\Pivot",
+          "HasUuid"
+        ],
+        "implements": [],
+        "extends": "Pivot"
+      },
+      {
+        "file": "app/Models/Organization.php",
+        "type": "model",
+        "namespace": "App\\Models",
+        "className": "Organization",
+        "fullName": "App\\Models\\Organization",
+        "methods": [
+          "getRouteKeyName",
+          "shops",
+          "users",
+          "activeShops",
+          "getShopsCountAttribute",
+          "userHasRole",
+          "addUser",
+          "removeUser",
+          "updateUserRole"
+        ],
+        "traits": [
+          "App\\Traits\\HasUuid",
+          "Illuminate\\Database\\Eloquent\\Factories\\HasFactory",
+          "Illuminate\\Database\\Eloquent\\Model"
+        ],
+        "implements": [],
+        "extends": "Model"
+      },
+      {
+        "file": "app/Models/OrderItem.php",
+        "type": "model",
+        "namespace": "App\\Models",
+        "className": "OrderItem",
+        "fullName": "App\\Models\\OrderItem",
+        "methods": [
+          "order",
+          "product",
+          "design",
+          "calculateLineTotal",
+          "calculateCommission",
+          "fulfill",
+          "approveCommission",
+          "payCommission",
+          "scopeWithCommission",
+          "scopePendingCommission",
+          "scopeUnfulfilled"
+        ],
+        "traits": [
+          "Illuminate\\Database\\Eloquent\\Factories\\HasFactory",
+          "Illuminate\\Database\\Eloquent\\Model",
+          "Illuminate\\Database\\Eloquent\\Relations\\BelongsTo",
+          "Illuminate\\Database\\Eloquent\\Concerns\\HasUuids"
+        ],
+        "implements": [],
+        "extends": "Model"
+      },
+      {
+        "file": "app/Models/Order.php",
+        "type": "model",
+        "namespace": "App\\Models",
+        "className": "Order",
+        "fullName": "App\\Models\\Order",
+        "methods": [
+          "organization",
+          "shop",
+          "customer",
+          "items",
+          "reviewedBy",
+          "markAsReviewed",
+          "markAsShipped",
+          "markAsDelivered",
+          "cancel",
+          "calculateCommission",
+          "calculateTotals",
+          "scopePending",
+          "scopeProcessing",
+          "scopePaid",
+          "scopeUnreviewed",
+          "scopeWithCommission",
+          "getCommissionDetailsAttribute"
+        ],
+        "traits": [
+          "Illuminate\\Database\\Eloquent\\Factories\\HasFactory",
+          "Illuminate\\Database\\Eloquent\\Model",
+          "Illuminate\\Database\\Eloquent\\Relations\\BelongsTo",
+          "Illuminate\\Database\\Eloquent\\Relations\\HasMany",
+          "Illuminate\\Database\\Eloquent\\Concerns\\HasUuids"
+        ],
+        "implements": [],
+        "extends": "Model"
+      },
+      {
+        "file": "app/Models/Design.php",
+        "type": "model",
+        "namespace": "App\\Models",
+        "className": "Design",
+        "fullName": "App\\Models\\Design",
+        "methods": [
+          "organization",
+          "designer",
+          "approvedBy",
+          "archivedBy",
+          "products",
+          "orderItems",
+          "submitForApproval",
+          "approve",
+          "reject",
+          "archive",
+          "restore",
+          "calculateCommission",
+          "updateEarnings",
+          "scopeApproved",
+          "scopePendingApproval",
+          "scopeDraft",
+          "scopeArchived",
+          "scopeByDesigner",
+          "scopeWithEarnings",
+          "isEditable",
+          "canBeDeleted"
+        ],
+        "traits": [
+          "Illuminate\\Database\\Eloquent\\Factories\\HasFactory",
+          "Illuminate\\Database\\Eloquent\\Model",
+          "Illuminate\\Database\\Eloquent\\Relations\\BelongsTo",
+          "Illuminate\\Database\\Eloquent\\Relations\\BelongsToMany",
+          "Illuminate\\Database\\Eloquent\\Relations\\HasMany",
+          "Illuminate\\Database\\Eloquent\\Concerns\\HasUuids"
+        ],
+        "implements": [],
+        "extends": "Model"
+      },
+      {
+        "file": "app/Models/Customer.php",
+        "type": "model",
+        "namespace": "App\\Models",
+        "className": "Customer",
+        "fullName": "App\\Models\\Customer",
+        "methods": [
+          "organization",
+          "shop",
+          "orders",
+          "getTotalPurchases",
+          "getOrderCount"
+        ],
+        "traits": [
+          "App\\Traits\\HasUuid",
+          "Illuminate\\Database\\Eloquent\\Factories\\HasFactory",
+          "Illuminate\\Database\\Eloquent\\Model",
+          "Illuminate\\Database\\Eloquent\\Relations\\BelongsTo",
+          "Illuminate\\Database\\Eloquent\\Relations\\HasMany"
+        ],
+        "implements": [],
+        "extends": "Model"
+      },
+      {
+        "file": "app/Models/Category.php",
+        "type": "model",
+        "namespace": "App\\Models",
+        "className": "Category",
+        "fullName": "App\\Models\\Category",
+        "methods": [],
+        "traits": [
+          "Illuminate\\Database\\Eloquent\\Model"
+        ],
+        "implements": [],
+        "extends": "Model"
+      }
+    ],
+    "controllers": [
+      {
+        "file": "app/Http/Controllers/SuperAdminController.php",
+        "type": "controller",
+        "namespace": "App\\Http\\Controllers",
+        "className": "SuperAdminController",
+        "fullName": "App\\Http\\Controllers\\SuperAdminController",
+        "methods": [
+          "index",
+          "organizations",
+          "createOrganization",
+          "storeOrganization",
+          "users",
+          "analytics",
+          "settings"
+        ],
+        "traits": [
+          "App\\Models\\Organization",
+          "App\\Models\\Shop",
+          "App\\Models\\User",
+          "Illuminate\\Http\\Request",
+          "Inertia\\Inertia"
+        ],
+        "implements": [],
+        "extends": "Controller"
+      },
+      {
+        "file": "app/Http/Controllers/ShopProductController.php",
+        "type": "controller",
+        "namespace": "App\\Http\\Controllers",
+        "className": "ShopProductController",
+        "fullName": "App\\Http\\Controllers\\ShopProductController",
+        "methods": [
+          "index",
+          "create",
+          "store",
+          "edit",
+          "update",
+          "archive",
+          "restore",
+          "bulkArchive",
+          "bulkRestore"
+        ],
+        "traits": [
+          "App\\Models\\Organization",
+          "App\\Models\\Shop",
+          "App\\Models\\Product",
+          "Illuminate\\Http\\Request",
+          "Inertia\\Inertia"
+        ],
+        "implements": [],
+        "extends": "Controller"
+      },
+      {
+        "file": "app/Http/Controllers/ShopController.php",
+        "type": "controller",
+        "namespace": "App\\Http\\Controllers",
+        "className": "ShopController",
+        "fullName": "App\\Http\\Controllers\\ShopController",
+        "methods": [
+          "dashboard",
+          "products",
+          "createProduct",
+          "storeProduct",
+          "orders",
+          "customers",
+          "analytics",
+          "settings",
+          "updateSettings",
+          "editProduct",
+          "updateProduct",
+          "destroyProduct",
+          "showOrder",
+          "updateOrderStatus",
+          "showCustomer",
+          "inventory",
+          "promotions"
+        ],
+        "traits": [
+          "App\\Models\\Organization",
+          "App\\Models\\Shop",
+          "Illuminate\\Http\\Request",
+          "Inertia\\Inertia"
+        ],
+        "implements": [],
+        "extends": "Controller"
+      },
+      {
+        "file": "app/Http/Controllers/ProfileController.php",
+        "type": "controller",
+        "namespace": "App\\Http\\Controllers",
+        "className": "ProfileController",
+        "fullName": "App\\Http\\Controllers\\ProfileController",
+        "methods": [
+          "edit",
+          "update",
+          "destroy"
+        ],
+        "traits": [
+          "App\\Http\\Requests\\ProfileUpdateRequest",
+          "Illuminate\\Contracts\\Auth\\MustVerifyEmail",
+          "Illuminate\\Http\\RedirectResponse",
+          "Illuminate\\Http\\Request",
+          "Illuminate\\Support\\Facades\\Auth",
+          "Illuminate\\Support\\Facades\\Redirect",
+          "Inertia\\Inertia",
+          "Inertia\\Response"
+        ],
+        "implements": [],
+        "extends": "Controller"
+      },
+      {
+        "file": "app/Http/Controllers/ProductController.php",
+        "type": "controller",
+        "namespace": "App\\Http\\Controllers",
+        "className": "ProductController",
+        "fullName": "App\\Http\\Controllers\\ProductController",
+        "methods": [
+          "index",
+          "create",
+          "store",
+          "show",
+          "edit",
+          "update",
+          "destroy"
+        ],
+        "traits": [
+          "Illuminate\\Http\\Request"
+        ],
+        "implements": [],
+        "extends": "Controller"
+      },
+      {
+        "file": "app/Http/Controllers/OrganizationController.php",
+        "type": "controller",
+        "namespace": "App\\Http\\Controllers",
+        "className": "OrganizationController",
+        "fullName": "App\\Http\\Controllers\\OrganizationController",
+        "methods": [
+          "dashboard",
+          "shops",
+          "createShop",
+          "storeShop",
+          "users",
+          "settings",
+          "updateSettings",
+          "createUser",
+          "storeUser",
+          "editUser",
+          "updateUser",
+          "destroyUser",
+          "billing",
+          "analytics"
+        ],
+        "traits": [
+          "App\\Models\\Organization",
+          "App\\Models\\Shop",
+          "Illuminate\\Http\\Request",
+          "Illuminate\\Support\\Facades\\Hash",
+          "Inertia\\Inertia"
+        ],
+        "implements": [],
+        "extends": "Controller"
+      },
+      {
+        "file": "app/Http/Controllers/OrderController.php",
+        "type": "controller",
+        "namespace": "App\\Http\\Controllers",
+        "className": "OrderController",
+        "fullName": "App\\Http\\Controllers\\OrderController",
+        "methods": [
+          "index",
+          "create",
+          "store",
+          "show",
+          "edit",
+          "update",
+          "destroy"
+        ],
+        "traits": [
+          "Illuminate\\Http\\Request"
+        ],
+        "implements": [],
+        "extends": "Controller"
+      },
+      {
+        "file": "app/Http/Controllers/DesignController.php",
+        "type": "controller",
+        "namespace": "App\\Http\\Controllers",
+        "className": "DesignController",
+        "fullName": "App\\Http\\Controllers\\DesignController",
+        "methods": [
+          "__construct",
+          "index",
+          "store",
+          "show",
+          "update",
+          "associateWithProduct"
+        ],
+        "traits": [
+          "App\\Http\\Controllers\\Controller",
+          "App\\Models\\Design",
+          "App\\Models\\Product",
+          "App\\Http\\Requests\\DesignStoreRequest",
+          "App\\Http\\Requests\\DesignUpdateRequest",
+          "App\\Http\\Requests\\DesignAssociateRequest",
+          "App\\Http\\Resources\\Design\\DesignResource",
+          "App\\Http\\Resources\\Design\\DesignCollection",
+          "Illuminate\\Http\\Request",
+          "Illuminate\\Http\\JsonResponse",
+          "Illuminate\\Support\\Facades\\Gate",
+          "Illuminate\\Support\\Facades\\Storage"
+        ],
+        "implements": [],
+        "extends": "Controller"
+      },
+      {
+        "file": "app/Http/Controllers/CustomerController.php",
+        "type": "controller",
+        "namespace": "App\\Http\\Controllers",
+        "className": "CustomerController",
+        "fullName": "App\\Http\\Controllers\\CustomerController",
+        "methods": [
+          "index",
+          "create",
+          "store",
+          "show",
+          "edit",
+          "update",
+          "destroy"
+        ],
+        "traits": [
+          "Illuminate\\Http\\Request"
+        ],
+        "implements": [],
+        "extends": "Controller"
+      },
+      {
+        "file": "app/Http/Controllers/Controller.php",
+        "type": "controller",
+        "namespace": "App\\Http\\Controllers",
+        "className": "Controller",
+        "fullName": "App\\Http\\Controllers\\Controller",
+        "methods": [],
+        "traits": [
+          "Illuminate\\Foundation\\Auth\\Access\\AuthorizesRequests",
+          "Illuminate\\Foundation\\Validation\\ValidatesRequests"
+        ],
+        "implements": []
+      },
+      {
+        "file": "app/Http/Controllers/CategoryController.php",
+        "type": "controller",
+        "namespace": "App\\Http\\Controllers",
+        "className": "CategoryController",
+        "fullName": "App\\Http\\Controllers\\CategoryController",
+        "methods": [
+          "__construct",
+          "index",
+          "assignToProduct"
+        ],
+        "traits": [
+          "App\\Http\\Controllers\\Controller",
+          "App\\Models\\Category",
+          "App\\Models\\Product",
+          "App\\Http\\Requests\\CategoryAssignRequest",
+          "App\\Http\\Resources\\Category\\CategoryResource",
+          "App\\Http\\Resources\\Category\\CategoryCollection",
+          "Illuminate\\Http\\Request",
+          "Illuminate\\Http\\JsonResponse",
+          "Illuminate\\Support\\Facades\\Gate"
+        ],
+        "implements": [],
+        "extends": "Controller"
+      },
+      {
+        "file": "app/Http/Controllers/Shop/ProductController.php",
+        "type": "controller",
+        "namespace": "App\\Http\\Controllers\\Shop",
+        "className": "ProductController",
+        "fullName": "App\\Http\\Controllers\\Shop\\ProductController",
+        "methods": [
+          "__construct",
+          "index",
+          "create",
+          "store",
+          "show",
+          "edit",
+          "update",
+          "archive",
+          "restore",
+          "bulkArchive",
+          "bulkRestore"
+        ],
+        "traits": [
+          "App\\Http\\Controllers\\Controller",
+          "App\\Models\\Product",
+          "App\\Services\\ProductService",
+          "App\\DTOs\\ProductDTO",
+          "App\\Http\\Requests\\Shop\\ProductRequest",
+          "App\\Http\\Requests\\Shop\\ProductArchiveRequest",
+          "App\\Http\\Resources\\Shop\\ProductResource",
+          "App\\Http\\Resources\\Shop\\ProductCollection",
+          "Illuminate\\Http\\Request",
+          "Inertia\\Inertia",
+          "Inertia\\Response"
+        ],
+        "implements": [],
+        "extends": "Controller"
+      },
+      {
+        "file": "app/Http/Controllers/Shop/OrderController.php",
+        "type": "controller",
+        "namespace": "App\\Http\\Controllers\\Shop",
+        "className": "OrderController",
+        "fullName": "App\\Http\\Controllers\\Shop\\OrderController",
+        "methods": [
+          "__construct",
+          "index",
+          "show",
+          "review",
+          "updateStatus",
+          "commission",
+          "bulkReview"
+        ],
+        "traits": [
+          "App\\Http\\Controllers\\Controller",
+          "App\\Models\\Order",
+          "App\\Services\\OrderService",
+          "App\\DTOs\\OrderDTO",
+          "App\\Http\\Requests\\Shop\\OrderReviewRequest",
+          "App\\Http\\Resources\\Shop\\OrderResource",
+          "App\\Http\\Resources\\Shop\\OrderCollection",
+          "Illuminate\\Http\\Request",
+          "Inertia\\Inertia",
+          "Inertia\\Response"
+        ],
+        "implements": [],
+        "extends": "Controller"
+      },
+      {
+        "file": "app/Http/Controllers/Shop/EcommerceDashboardController.php",
+        "type": "controller",
+        "namespace": "App\\Http\\Controllers\\Shop",
+        "className": "EcommerceDashboardController",
+        "fullName": "App\\Http\\Controllers\\Shop\\EcommerceDashboardController",
+        "methods": [
+          "index"
+        ],
+        "traits": [
+          "App\\Http\\Controllers\\Controller",
+          "App\\Models\\Product",
+          "App\\Models\\Order",
+          "App\\Models\\Customer",
+          "App\\Models\\Design",
+          "App\\Models\\OrderItem",
+          "Illuminate\\Http\\Request",
+          "Inertia\\Inertia",
+          "Illuminate\\Support\\Facades\\DB"
+        ],
+        "implements": [],
+        "extends": "Controller"
+      },
+      {
+        "file": "app/Http/Controllers/Shop/DesignController.php",
+        "type": "controller",
+        "namespace": "App\\Http\\Controllers\\Shop",
+        "className": "DesignController",
+        "fullName": "App\\Http\\Controllers\\Shop\\DesignController",
+        "methods": [
+          "__construct",
+          "index",
+          "create",
+          "store",
+          "show",
+          "edit",
+          "update",
+          "approve",
+          "reject",
+          "earnings",
+          "bulkApprove",
+          "bulkReject"
+        ],
+        "traits": [
+          "App\\Http\\Controllers\\Controller",
+          "App\\Models\\Design",
+          "App\\Services\\DesignService",
+          "App\\DTOs\\DesignDTO",
+          "App\\Http\\Requests\\Shop\\DesignRequest",
+          "App\\Http\\Requests\\Shop\\DesignApprovalRequest",
+          "App\\Http\\Resources\\Shop\\DesignResource",
+          "App\\Http\\Resources\\Shop\\DesignCollection",
+          "Illuminate\\Http\\Request",
+          "Inertia\\Inertia",
+          "Inertia\\Response"
+        ],
+        "implements": [],
+        "extends": "Controller"
+      },
+      {
+        "file": "app/Http/Controllers/Shop/CustomerController.php",
+        "type": "controller",
+        "namespace": "App\\Http\\Controllers\\Shop",
+        "className": "CustomerController",
+        "fullName": "App\\Http\\Controllers\\Shop\\CustomerController",
+        "methods": [
+          "__construct",
+          "index",
+          "create",
+          "store",
+          "show",
+          "edit",
+          "update",
+          "archive",
+          "restore",
+          "segments",
+          "updateSegments"
+        ],
+        "traits": [
+          "App\\Http\\Controllers\\Controller",
+          "App\\Models\\Customer",
+          "App\\Services\\CustomerService",
+          "App\\DTOs\\CustomerDTO",
+          "App\\Http\\Requests\\Shop\\CustomerRequest",
+          "App\\Http\\Requests\\Shop\\CustomerArchiveRequest",
+          "App\\Http\\Resources\\Shop\\CustomerResource",
+          "App\\Http\\Resources\\Shop\\CustomerCollection",
+          "Illuminate\\Http\\Request",
+          "Inertia\\Inertia",
+          "Inertia\\Response"
+        ],
+        "implements": [],
+        "extends": "Controller"
+      },
+      {
+        "file": "app/Http/Controllers/Shop/CategoryController.php",
+        "type": "controller",
+        "namespace": "App\\Http\\Controllers\\Shop",
+        "className": "CategoryController",
+        "fullName": "App\\Http\\Controllers\\Shop\\CategoryController",
+        "methods": [
+          "__construct",
+          "index",
+          "import",
+          "importFromGoogle",
+          "preview",
+          "show",
+          "assignProducts",
+          "removeProducts",
+          "hierarchy"
+        ],
+        "traits": [
+          "App\\Http\\Controllers\\Controller",
+          "App\\Models\\Category",
+          "App\\Services\\CategoryImportService",
+          "App\\DTOs\\CategoryDTO",
+          "App\\Http\\Requests\\Shop\\CategoryImportRequest",
+          "App\\Http\\Resources\\Shop\\CategoryResource",
+          "App\\Http\\Resources\\Shop\\CategoryCollection",
+          "Illuminate\\Http\\Request",
+          "Inertia\\Inertia",
+          "Inertia\\Response"
+        ],
+        "implements": [],
+        "extends": "Controller"
+      },
+      {
+        "file": "app/Http/Controllers/Auth/AuthenticatedSessionController.php",
+        "type": "controller",
+        "namespace": "App\\Http\\Controllers\\Auth",
+        "className": "AuthenticatedSessionController",
+        "fullName": "App\\Http\\Controllers\\Auth\\AuthenticatedSessionController",
+        "methods": [
+          "create",
+          "store",
+          "destroy"
+        ],
+        "traits": [
+          "App\\Http\\Controllers\\Controller",
+          "App\\Http\\Requests\\Auth\\LoginRequest",
+          "Illuminate\\Http\\RedirectResponse",
+          "Illuminate\\Http\\Request",
+          "Illuminate\\Support\\Facades\\Auth",
+          "Illuminate\\Support\\Facades\\Route",
+          "Inertia\\Inertia",
+          "Inertia\\Response"
+        ],
+        "implements": [],
+        "extends": "Controller"
+      },
+      {
+        "file": "app/Http/Controllers/Api/V1/ProductController.php",
+        "type": "controller",
+        "namespace": "App\\Http\\Controllers\\Api\\V1",
+        "className": "ProductController",
+        "fullName": "App\\Http\\Controllers\\Api\\V1\\ProductController",
+        "methods": [
+          "__construct",
+          "index",
+          "store",
+          "show",
+          "update",
+          "destroy",
+          "archive",
+          "unarchive",
+          "archived",
+          "bulkArchive",
+          "bulkUnarchive",
+          "stock",
+          "updateStock"
+        ],
+        "traits": [
+          "App\\Http\\Controllers\\Controller",
+          "App\\Http\\Requests\\ProductRequest",
+          "App\\Http\\Resources\\Product\\ProductResource",
+          "App\\Http\\Resources\\Product\\ProductCollection",
+          "App\\Models\\Product",
+          "Illuminate\\Http\\Request",
+          "Illuminate\\Http\\JsonResponse"
+        ],
+        "implements": [],
+        "extends": "Controller"
+      },
+      {
+        "file": "app/Http/Controllers/Api/V1/OrderController.php",
+        "type": "controller",
+        "namespace": "App\\Http\\Controllers\\Api\\V1",
+        "className": "OrderController",
+        "fullName": "App\\Http\\Controllers\\Api\\V1\\OrderController",
+        "methods": [
+          "__construct",
+          "index",
+          "show",
+          "review"
+        ],
+        "traits": [
+          "App\\Http\\Controllers\\Controller",
+          "App\\Http\\Resources\\Order\\OrderResource",
+          "App\\Http\\Resources\\Order\\OrderCollection",
+          "App\\Models\\Order",
+          "Illuminate\\Http\\Request",
+          "Illuminate\\Http\\JsonResponse"
+        ],
+        "implements": [],
+        "extends": "Controller"
+      },
+      {
+        "file": "app/Http/Controllers/Api/V1/CustomerController.php",
+        "type": "controller",
+        "namespace": "App\\Http\\Controllers\\Api\\V1",
+        "className": "CustomerController",
+        "fullName": "App\\Http\\Controllers\\Api\\V1\\CustomerController",
+        "methods": [
+          "index",
+          "store",
+          "show",
+          "update",
+          "stats",
+          "orders"
+        ],
+        "traits": [
+          "App\\Http\\Controllers\\Controller",
+          "App\\Http\\Requests\\CustomerRequest",
+          "App\\Http\\Resources\\CustomerResource",
+          "App\\Models\\Customer",
+          "Illuminate\\Http\\JsonResponse",
+          "Illuminate\\Http\\Request",
+          "Illuminate\\Http\\Resources\\Json\\AnonymousResourceCollection"
+        ],
+        "implements": [],
+        "extends": "Controller"
+      }
+    ],
+    "services": [
+      {
+        "file": "app/Services/BaseService.php",
+        "type": "service",
+        "namespace": "App\\Services",
+        "className": "BaseService",
+        "fullName": "App\\Services\\BaseService",
+        "methods": [
+          "hasErrors",
+          "getErrors",
+          "getError",
+          "getFirstError",
+          "getMessages"
+        ],
+        "traits": [
+          "Illuminate\\Support\\Facades\\Validator",
+          "Illuminate\\Validation\\ValidationException"
+        ],
+        "implements": []
+      },
+      {
+        "file": "app/Services/Shop/ShopService.php",
+        "type": "service",
+        "namespace": "App\\Services\\Shop",
+        "className": "ShopService",
+        "fullName": "App\\Services\\Shop\\ShopService",
+        "methods": [
+          "__construct",
+          "createShop",
+          "updateShop",
+          "deleteShop",
+          "getShopStats",
+          "getRevenueStats",
+          "searchShops",
+          "getShopsByOrganization",
+          "addUserToShop",
+          "removeUserFromShop",
+          "updateUserRole",
+          "cloneSettings",
+          "activateShop",
+          "deactivateShop"
+        ],
+        "traits": [
+          "App\\Models\\Shop",
+          "App\\Repositories\\Contracts\\ShopRepositoryInterface",
+          "App\\Repositories\\Contracts\\OrganizationRepositoryInterface",
+          "App\\Repositories\\Contracts\\UserRepositoryInterface",
+          "App\\Services\\BaseService",
+          "Illuminate\\Database\\Eloquent\\Collection",
+          "Illuminate\\Pagination\\LengthAwarePaginator",
+          "Illuminate\\Support\\Facades\\Log"
+        ],
+        "implements": [],
+        "extends": "BaseService"
+      },
+      {
+        "file": "app/Services/Organization/OrganizationService.php",
+        "type": "service",
+        "namespace": "App\\Services\\Organization",
+        "className": "OrganizationService",
+        "fullName": "App\\Services\\Organization\\OrganizationService",
+        "methods": [
+          "__construct",
+          "createOrganization",
+          "updateOrganization",
+          "deleteOrganization",
+          "getOrganizationStats",
+          "searchOrganizations",
+          "addUserToOrganization",
+          "removeUserFromOrganization",
+          "updateUserRole",
+          "activateOrganization",
+          "deactivateOrganization"
+        ],
+        "traits": [
+          "App\\Models\\Organization",
+          "App\\Repositories\\Contracts\\OrganizationRepositoryInterface",
+          "App\\Repositories\\Contracts\\ShopRepositoryInterface",
+          "App\\Repositories\\Contracts\\UserRepositoryInterface",
+          "App\\Services\\BaseService",
+          "Illuminate\\Database\\Eloquent\\Collection",
+          "Illuminate\\Pagination\\LengthAwarePaginator",
+          "Illuminate\\Support\\Facades\\Log"
+        ],
+        "implements": [],
+        "extends": "BaseService"
+      }
+    ],
+    "repositories": [
+      {
+        "file": "app/Repositories/Eloquent/UserRepository.php",
+        "type": "repository",
+        "namespace": "App\\Repositories\\Eloquent",
+        "className": "UserRepository",
+        "fullName": "App\\Repositories\\Eloquent\\UserRepository",
+        "methods": [
+          "__construct",
+          "findByEmail",
+          "withOrganizations",
+          "withShops",
+          "withAllRelations",
+          "getActive",
+          "getInactive",
+          "search",
+          "searchPaginated",
+          "getByOrganization",
+          "getByShop",
+          "getByOrganizationRole",
+          "getByShopRole",
+          "emailExists",
+          "getSuperAdmins",
+          "isSuperAdmin",
+          "verifyEmail",
+          "updateLastLogin",
+          "getCreatedBetween",
+          "getActivityLog",
+          "attachToOrganization",
+          "detachFromOrganization",
+          "updateOrganizationRole",
+          "attachToShop",
+          "detachFromShop",
+          "updateShopRole",
+          "getOrganizationPermissions",
+          "getShopPermissions"
+        ],
+        "traits": [
+          "App\\Models\\User",
+          "App\\Repositories\\Contracts\\UserRepositoryInterface",
+          "Illuminate\\Database\\Eloquent\\Collection",
+          "Illuminate\\Pagination\\LengthAwarePaginator",
+          "Illuminate\\Support\\Facades\\DB",
+          "Illuminate\\Support\\Facades\\Hash"
+        ],
+        "implements": [
+          "UserRepositoryInterface"
+        ],
+        "extends": "BaseRepository"
+      },
+      {
+        "file": "app/Repositories/Eloquent/ShopRepository.php",
+        "type": "repository",
+        "namespace": "App\\Repositories\\Eloquent",
+        "className": "ShopRepository",
+        "fullName": "App\\Repositories\\Eloquent\\ShopRepository",
+        "methods": [
+          "__construct",
+          "findBySlug",
+          "findByOrganizationAndSlug",
+          "getByOrganization",
+          "getActiveByOrganization",
+          "getByType",
+          "withUsers",
+          "withProducts",
+          "withAllRelations",
+          "search",
+          "searchPaginated",
+          "getStats",
+          "withUserCount",
+          "withProductCount",
+          "slugExistsInOrganization",
+          "getByUser",
+          "getByUserRole",
+          "activate",
+          "deactivate",
+          "updateSettings",
+          "getActivityLog",
+          "getCreatedBetweenForOrganization",
+          "getRevenueStats",
+          "cloneSettings"
+        ],
+        "traits": [
+          "App\\Models\\Shop",
+          "App\\Repositories\\Contracts\\ShopRepositoryInterface",
+          "Illuminate\\Database\\Eloquent\\Collection",
+          "Illuminate\\Pagination\\LengthAwarePaginator",
+          "Illuminate\\Support\\Facades\\Cache",
+          "Illuminate\\Support\\Facades\\DB"
+        ],
+        "implements": [
+          "ShopRepositoryInterface"
+        ],
+        "extends": "BaseRepository"
+      },
+      {
+        "file": "app/Repositories/Eloquent/OrganizationRepository.php",
+        "type": "repository",
+        "namespace": "App\\Repositories\\Eloquent",
+        "className": "OrganizationRepository",
+        "fullName": "App\\Repositories\\Eloquent\\OrganizationRepository",
+        "methods": [
+          "__construct",
+          "findBySlug",
+          "findByDomain",
+          "withShops",
+          "withUsers",
+          "withAllRelations",
+          "getActive",
+          "getInactive",
+          "search",
+          "searchPaginated",
+          "getStats",
+          "withShopCount",
+          "withUserCount",
+          "getCreatedBetween",
+          "slugExists",
+          "domainExists",
+          "getByUser",
+          "getByUserRole",
+          "activate",
+          "deactivate",
+          "updateSettings",
+          "getActivityLog"
+        ],
+        "traits": [
+          "App\\Models\\Organization",
+          "App\\Repositories\\Contracts\\OrganizationRepositoryInterface",
+          "Illuminate\\Database\\Eloquent\\Collection",
+          "Illuminate\\Pagination\\LengthAwarePaginator",
+          "Illuminate\\Support\\Facades\\Cache",
+          "Illuminate\\Support\\Facades\\DB"
+        ],
+        "implements": [
+          "OrganizationRepositoryInterface"
+        ],
+        "extends": "BaseRepository"
+      },
+      {
+        "file": "app/Repositories/Eloquent/BaseRepository.php",
+        "type": "repository",
+        "namespace": "App\\Repositories\\Eloquent",
+        "className": "BaseRepository",
+        "fullName": "App\\Repositories\\Eloquent\\BaseRepository",
+        "methods": [
+          "__construct",
+          "all",
+          "get",
+          "find",
+          "findOrFail",
+          "findBy",
+          "findOneBy",
+          "findWhereIn",
+          "findWhereNotIn",
+          "create",
+          "update",
+          "updateOrCreate",
+          "delete",
+          "deleteWhere",
+          "paginate",
+          "with",
+          "orderBy",
+          "where",
+          "whereIn",
+          "whereNotIn",
+          "whereBetween",
+          "count",
+          "exists",
+          "first",
+          "last",
+          "beginTransaction",
+          "commit",
+          "rollback",
+          "reset"
+        ],
+        "traits": [
+          "App\\Repositories\\Contracts\\BaseRepositoryInterface",
+          "Illuminate\\Database\\Eloquent\\Collection",
+          "Illuminate\\Database\\Eloquent\\Model",
+          "Illuminate\\Database\\Eloquent\\Builder",
+          "Illuminate\\Pagination\\LengthAwarePaginator",
+          "Illuminate\\Support\\Facades\\DB"
+        ],
+        "implements": [
+          "BaseRepositoryInterface"
+        ]
+      },
+      {
+        "file": "app/Repositories/Contracts/UserRepositoryInterface.php",
+        "type": "repository",
+        "namespace": "App\\Repositories\\Contracts",
+        "fullName": "App\\Repositories\\Contracts\\undefined",
+        "methods": [
+          "findByEmail",
+          "withOrganizations",
+          "withShops",
+          "withAllRelations",
+          "getActive",
+          "getInactive",
+          "search",
+          "searchPaginated",
+          "getByOrganization",
+          "getByShop",
+          "getByOrganizationRole",
+          "getByShopRole",
+          "emailExists",
+          "getSuperAdmins",
+          "isSuperAdmin",
+          "verifyEmail",
+          "updateLastLogin",
+          "getCreatedBetween",
+          "getActivityLog",
+          "attachToOrganization",
+          "detachFromOrganization",
+          "updateOrganizationRole",
+          "attachToShop",
+          "detachFromShop",
+          "updateShopRole",
+          "getOrganizationPermissions",
+          "getShopPermissions"
+        ],
+        "traits": [
+          "App\\Models\\User",
+          "Illuminate\\Database\\Eloquent\\Collection",
+          "Illuminate\\Pagination\\LengthAwarePaginator"
+        ],
+        "implements": [],
+        "extends": "BaseRepositoryInterface"
+      },
+      {
+        "file": "app/Repositories/Contracts/ShopRepositoryInterface.php",
+        "type": "repository",
+        "namespace": "App\\Repositories\\Contracts",
+        "fullName": "App\\Repositories\\Contracts\\undefined",
+        "methods": [
+          "findBySlug",
+          "findByOrganizationAndSlug",
+          "getByOrganization",
+          "getActiveByOrganization",
+          "getByType",
+          "withUsers",
+          "withProducts",
+          "withAllRelations",
+          "search",
+          "searchPaginated",
+          "getStats",
+          "withUserCount",
+          "withProductCount",
+          "slugExistsInOrganization",
+          "getByUser",
+          "getByUserRole",
+          "activate",
+          "deactivate",
+          "updateSettings",
+          "getActivityLog",
+          "getCreatedBetweenForOrganization",
+          "getRevenueStats",
+          "cloneSettings"
+        ],
+        "traits": [
+          "App\\Models\\Shop",
+          "Illuminate\\Database\\Eloquent\\Collection",
+          "Illuminate\\Pagination\\LengthAwarePaginator"
+        ],
+        "implements": [],
+        "extends": "BaseRepositoryInterface"
+      },
+      {
+        "file": "app/Repositories/Contracts/OrganizationRepositoryInterface.php",
+        "type": "repository",
+        "namespace": "App\\Repositories\\Contracts",
+        "fullName": "App\\Repositories\\Contracts\\undefined",
+        "methods": [
+          "findBySlug",
+          "findByDomain",
+          "withShops",
+          "withUsers",
+          "withAllRelations",
+          "getActive",
+          "getInactive",
+          "search",
+          "searchPaginated",
+          "getStats",
+          "withShopCount",
+          "withUserCount",
+          "getCreatedBetween",
+          "slugExists",
+          "domainExists",
+          "getByUser",
+          "getByUserRole",
+          "activate",
+          "deactivate",
+          "updateSettings",
+          "getActivityLog"
+        ],
+        "traits": [
+          "App\\Models\\Organization",
+          "Illuminate\\Database\\Eloquent\\Collection",
+          "Illuminate\\Pagination\\LengthAwarePaginator"
+        ],
+        "implements": [],
+        "extends": "BaseRepositoryInterface"
+      },
+      {
+        "file": "app/Repositories/Contracts/BaseRepositoryInterface.php",
+        "type": "repository",
+        "namespace": "App\\Repositories\\Contracts",
+        "fullName": "App\\Repositories\\Contracts\\undefined",
+        "methods": [
+          "all",
+          "get",
+          "find",
+          "findOrFail",
+          "findBy",
+          "findOneBy",
+          "findWhereIn",
+          "findWhereNotIn",
+          "create",
+          "update",
+          "updateOrCreate",
+          "delete",
+          "deleteWhere",
+          "paginate",
+          "with",
+          "orderBy",
+          "where",
+          "whereIn",
+          "whereNotIn",
+          "whereBetween",
+          "count",
+          "exists",
+          "first",
+          "last",
+          "beginTransaction",
+          "commit",
+          "rollback",
+          "reset"
+        ],
+        "traits": [
+          "Illuminate\\Database\\Eloquent\\Collection",
+          "Illuminate\\Database\\Eloquent\\Model",
+          "Illuminate\\Pagination\\LengthAwarePaginator"
+        ],
+        "implements": []
+      }
+    ],
+    "policies": [
+      {
+        "file": "app/Policies/ShopPolicy.php",
+        "type": "policy",
+        "namespace": "App\\Policies",
+        "className": "ShopPolicy",
+        "fullName": "App\\Policies\\ShopPolicy",
+        "methods": [
+          "view",
+          "create",
+          "update",
+          "delete"
+        ],
+        "traits": [
+          "App\\Models\\Shop",
+          "App\\Models\\User"
+        ],
+        "implements": []
+      },
+      {
+        "file": "app/Policies/ProductPolicy.php",
+        "type": "policy",
+        "namespace": "App\\Policies",
+        "className": "ProductPolicy",
+        "fullName": "App\\Policies\\ProductPolicy",
+        "methods": [
+          "viewAny",
+          "view",
+          "create",
+          "update",
+          "delete",
+          "restore",
+          "forceDelete",
+          "archive",
+          "unarchive",
+          "manageStock",
+          "viewAnalytics",
+          "bulkManage"
+        ],
+        "traits": [
+          "App\\Models\\Product",
+          "App\\Models\\User"
+        ],
+        "implements": []
+      },
+      {
+        "file": "app/Policies/OrderPolicy.php",
+        "type": "policy",
+        "namespace": "App\\Policies",
+        "className": "OrderPolicy",
+        "fullName": "App\\Policies\\OrderPolicy",
+        "methods": [
+          "viewAny",
+          "view",
+          "create",
+          "update",
+          "delete",
+          "restore",
+          "forceDelete"
+        ],
+        "traits": [
+          "App\\Models\\Order",
+          "App\\Models\\User"
+        ],
+        "implements": []
+      },
+      {
+        "file": "app/Policies/DesignPolicy.php",
+        "type": "policy",
+        "namespace": "App\\Policies",
+        "className": "DesignPolicy",
+        "fullName": "App\\Policies\\DesignPolicy",
+        "methods": [
+          "viewAny",
+          "view",
+          "create",
+          "update",
+          "delete",
+          "restore",
+          "forceDelete",
+          "associateWithProduct",
+          "approve",
+          "reject",
+          "viewEarnings",
+          "export",
+          "bulkManage",
+          "viewAnalytics",
+          "submitForApproval",
+          "archive"
+        ],
+        "traits": [
+          "App\\Models\\Design",
+          "App\\Models\\User"
+        ],
+        "implements": []
+      },
+      {
+        "file": "app/Policies/CustomerPolicy.php",
+        "type": "policy",
+        "namespace": "App\\Policies",
+        "className": "CustomerPolicy",
+        "fullName": "App\\Policies\\CustomerPolicy",
+        "methods": [
+          "viewAny",
+          "view",
+          "create",
+          "update",
+          "delete",
+          "restore",
+          "forceDelete",
+          "viewAnalytics",
+          "viewOrderHistory",
+          "export",
+          "bulkManage",
+          "sendMarketing"
+        ],
+        "traits": [
+          "App\\Models\\Customer",
+          "App\\Models\\User"
+        ],
+        "implements": []
+      },
+      {
+        "file": "app/Policies/CategoryPolicy.php",
+        "type": "policy",
+        "namespace": "App\\Policies",
+        "className": "CategoryPolicy",
+        "fullName": "App\\Policies\\CategoryPolicy",
+        "methods": [
+          "viewAny",
+          "view",
+          "create",
+          "update",
+          "delete",
+          "restore",
+          "forceDelete",
+          "assignToProduct",
+          "manageHierarchy",
+          "import",
+          "export",
+          "bulkManage",
+          "viewAnalytics"
+        ],
+        "traits": [
+          "App\\Models\\Category",
+          "App\\Models\\User"
+        ],
+        "implements": []
+      }
+    ],
+    "requests": [
+      {
+        "file": "app/Http/Requests/ProfileUpdateRequest.php",
+        "type": "request",
+        "namespace": "App\\Http\\Requests",
+        "className": "ProfileUpdateRequest",
+        "fullName": "App\\Http\\Requests\\ProfileUpdateRequest",
+        "methods": [
+          "rules"
+        ],
+        "traits": [
+          "App\\Models\\User",
+          "Illuminate\\Foundation\\Http\\FormRequest",
+          "Illuminate\\Validation\\Rule"
+        ],
+        "implements": [],
+        "extends": "FormRequest"
+      },
+      {
+        "file": "app/Http/Requests/ProductRequest.php",
+        "type": "request",
+        "namespace": "App\\Http\\Requests",
+        "className": "ProductRequest",
+        "fullName": "App\\Http\\Requests\\ProductRequest",
+        "methods": [
+          "authorize",
+          "rules",
+          "attributes",
+          "messages",
+          "withValidator"
+        ],
+        "traits": [
+          "Illuminate\\Validation\\Rule"
+        ],
+        "implements": [],
+        "extends": "BaseFormRequest"
+      },
+      {
+        "file": "app/Http/Requests/DesignUpdateRequest.php",
+        "type": "request",
+        "namespace": "App\\Http\\Requests",
+        "className": "DesignUpdateRequest",
+        "fullName": "App\\Http\\Requests\\DesignUpdateRequest",
+        "methods": [
+          "authorize",
+          "rules",
+          "attributes",
+          "messages",
+          "withValidator"
+        ],
+        "traits": [
+          "App\\Http\\Requests\\BaseFormRequest",
+          "App\\Models\\Design"
+        ],
+        "implements": [],
+        "extends": "BaseFormRequest"
+      },
+      {
+        "file": "app/Http/Requests/DesignStoreRequest.php",
+        "type": "request",
+        "namespace": "App\\Http\\Requests",
+        "className": "DesignStoreRequest",
+        "fullName": "App\\Http\\Requests\\DesignStoreRequest",
+        "methods": [
+          "authorize",
+          "rules",
+          "attributes",
+          "messages",
+          "withValidator"
+        ],
+        "traits": [
+          "App\\Http\\Requests\\BaseFormRequest",
+          "App\\Models\\Organization"
+        ],
+        "implements": [],
+        "extends": "BaseFormRequest"
+      },
+      {
+        "file": "app/Http/Requests/DesignAssociateRequest.php",
+        "type": "request",
+        "namespace": "App\\Http\\Requests",
+        "className": "DesignAssociateRequest",
+        "fullName": "App\\Http\\Requests\\DesignAssociateRequest",
+        "methods": [
+          "authorize",
+          "rules",
+          "attributes",
+          "messages",
+          "withValidator"
+        ],
+        "traits": [
+          "App\\Http\\Requests\\BaseFormRequest",
+          "App\\Models\\Product"
+        ],
+        "implements": [],
+        "extends": "BaseFormRequest"
+      },
+      {
+        "file": "app/Http/Requests/CustomerRequest.php",
+        "type": "request",
+        "namespace": "App\\Http\\Requests",
+        "className": "CustomerRequest",
+        "fullName": "App\\Http\\Requests\\CustomerRequest",
+        "methods": [
+          "authorize",
+          "rules",
+          "attributes",
+          "messages",
+          "withValidator"
+        ],
+        "traits": [
+          "Illuminate\\Validation\\Rule"
+        ],
+        "implements": [],
+        "extends": "BaseFormRequest"
+      },
+      {
+        "file": "app/Http/Requests/CategoryAssignRequest.php",
+        "type": "request",
+        "namespace": "App\\Http\\Requests",
+        "className": "CategoryAssignRequest",
+        "fullName": "App\\Http\\Requests\\CategoryAssignRequest",
+        "methods": [
+          "authorize",
+          "rules",
+          "attributes",
+          "messages",
+          "withValidator"
+        ],
+        "traits": [
+          "App\\Http\\Requests\\BaseFormRequest",
+          "App\\Models\\Category",
+          "App\\Models\\Product"
+        ],
+        "implements": [],
+        "extends": "BaseFormRequest"
+      },
+      {
+        "file": "app/Http/Requests/BaseFormRequest.php",
+        "type": "request",
+        "namespace": "App\\Http\\Requests",
+        "className": "BaseFormRequest",
+        "fullName": "App\\Http\\Requests\\BaseFormRequest",
+        "methods": [
+          "rules",
+          "attributes",
+          "messages",
+          "withValidator",
+          "exportRules",
+          "validated"
+        ],
+        "traits": [
+          "Illuminate\\Foundation\\Http\\FormRequest",
+          "Illuminate\\Contracts\\Validation\\Validator",
+          "Illuminate\\Http\\Exceptions\\HttpResponseException"
+        ],
+        "implements": [],
+        "extends": "FormRequest"
+      },
+      {
+        "file": "app/Http/Requests/Auth/LoginRequest.php",
+        "type": "request",
+        "namespace": "App\\Http\\Requests\\Auth",
+        "className": "LoginRequest",
+        "fullName": "App\\Http\\Requests\\Auth\\LoginRequest",
+        "methods": [
+          "authorize",
+          "rules",
+          "authenticate",
+          "ensureIsNotRateLimited",
+          "throttleKey"
+        ],
+        "traits": [
+          "Illuminate\\Auth\\Events\\Lockout",
+          "Illuminate\\Foundation\\Http\\FormRequest",
+          "Illuminate\\Support\\Facades\\Auth",
+          "Illuminate\\Support\\Facades\\RateLimiter",
+          "Illuminate\\Support\\Str",
+          "Illuminate\\Validation\\ValidationException"
+        ],
+        "implements": [],
+        "extends": "FormRequest"
+      }
+    ],
+    "resources": [
+      {
+        "file": "app/Http/Resources/ProductResource.php",
+        "type": "resource",
+        "namespace": "App\\Http\\Resources",
+        "className": "ProductResource",
+        "fullName": "App\\Http\\Resources\\ProductResource",
+        "methods": [
+          "toArray"
+        ],
+        "traits": [
+          "Illuminate\\Http\\Resources\\Json\\JsonResource"
+        ],
+        "implements": [],
+        "extends": "JsonResource"
+      },
+      {
+        "file": "app/Http/Resources/OrderResource.php",
+        "type": "resource",
+        "namespace": "App\\Http\\Resources",
+        "className": "OrderResource",
+        "fullName": "App\\Http\\Resources\\OrderResource",
+        "methods": [
+          "toArray"
+        ],
+        "traits": [
+          "Illuminate\\Http\\Resources\\Json\\JsonResource"
+        ],
+        "implements": [],
+        "extends": "JsonResource"
+      },
+      {
+        "file": "app/Http/Resources/OrderItemResource.php",
+        "type": "resource",
+        "namespace": "App\\Http\\Resources",
+        "className": "OrderItemResource",
+        "fullName": "App\\Http\\Resources\\OrderItemResource",
+        "methods": [
+          "toArray"
+        ],
+        "traits": [
+          "Illuminate\\Http\\Resources\\Json\\JsonResource"
+        ],
+        "implements": [],
+        "extends": "JsonResource"
+      },
+      {
+        "file": "app/Http/Resources/CustomerResource.php",
+        "type": "resource",
+        "namespace": "App\\Http\\Resources",
+        "className": "CustomerResource",
+        "fullName": "App\\Http\\Resources\\CustomerResource",
+        "methods": [
+          "toArray"
+        ],
+        "traits": [
+          "Illuminate\\Http\\Resources\\Json\\JsonResource"
+        ],
+        "implements": [],
+        "extends": "JsonResource"
+      },
+      {
+        "file": "app/Http/Resources/BaseResourceCollection.php",
+        "type": "resource",
+        "namespace": "App\\Http\\Resources",
+        "className": "BaseResourceCollection",
+        "fullName": "App\\Http\\Resources\\BaseResourceCollection",
+        "methods": [
+          "toArray",
+          "paginationInformation",
+          "with"
+        ],
+        "traits": [
+          "Illuminate\\Http\\Resources\\Json\\ResourceCollection"
+        ],
+        "implements": [],
+        "extends": "ResourceCollection"
+      },
+      {
+        "file": "app/Http/Resources/User/UserResource.php",
+        "type": "resource",
+        "namespace": "App\\Http\\Resources\\User",
+        "className": "UserResource",
+        "fullName": "App\\Http\\Resources\\User\\UserResource",
+        "methods": [
+          "toArray",
+          "with"
+        ],
+        "traits": [
+          "Illuminate\\Http\\Resources\\Json\\JsonResource",
+          "App\\Http\\Resources\\Organization\\OrganizationResource",
+          "App\\Http\\Resources\\Shop\\ShopResource"
+        ],
+        "implements": [],
+        "extends": "JsonResource"
+      },
+      {
+        "file": "app/Http/Resources/User/UserCollection.php",
+        "type": "resource",
+        "namespace": "App\\Http\\Resources\\User",
+        "className": "UserCollection",
+        "fullName": "App\\Http\\Resources\\User\\UserCollection",
+        "methods": [
+          "toArray"
+        ],
+        "traits": [
+          "App\\Http\\Resources\\BaseResourceCollection"
+        ],
+        "implements": [],
+        "extends": "BaseResourceCollection"
+      },
+      {
+        "file": "app/Http/Resources/Shop/ShopResource.php",
+        "type": "resource",
+        "namespace": "App\\Http\\Resources\\Shop",
+        "className": "ShopResource",
+        "fullName": "App\\Http\\Resources\\Shop\\ShopResource",
+        "methods": [
+          "toArray",
+          "with"
+        ],
+        "traits": [
+          "Illuminate\\Http\\Resources\\Json\\JsonResource",
+          "App\\Http\\Resources\\Organization\\OrganizationResource",
+          "App\\Http\\Resources\\User\\UserResource"
+        ],
+        "implements": [],
+        "extends": "JsonResource"
+      },
+      {
+        "file": "app/Http/Resources/Shop/ShopCollection.php",
+        "type": "resource",
+        "namespace": "App\\Http\\Resources\\Shop",
+        "className": "ShopCollection",
+        "fullName": "App\\Http\\Resources\\Shop\\ShopCollection",
+        "methods": [
+          "toArray"
+        ],
+        "traits": [
+          "App\\Http\\Resources\\BaseResourceCollection"
+        ],
+        "implements": [],
+        "extends": "BaseResourceCollection"
+      },
+      {
+        "file": "app/Http/Resources/Product/ProductResource.php",
+        "type": "resource",
+        "namespace": "App\\Http\\Resources\\Product",
+        "className": "ProductResource",
+        "fullName": "App\\Http\\Resources\\Product\\ProductResource",
+        "methods": [
+          "toArray",
+          "with"
+        ],
+        "traits": [
+          "Illuminate\\Http\\Resources\\Json\\JsonResource",
+          "App\\Http\\Resources\\Organization\\OrganizationResource",
+          "App\\Http\\Resources\\Shop\\ShopResource",
+          "App\\Http\\Resources\\User\\UserResource"
+        ],
+        "implements": [],
+        "extends": "JsonResource"
+      },
+      {
+        "file": "app/Http/Resources/Product/ProductCollection.php",
+        "type": "resource",
+        "namespace": "App\\Http\\Resources\\Product",
+        "className": "ProductCollection",
+        "fullName": "App\\Http\\Resources\\Product\\ProductCollection",
+        "methods": [
+          "toArray",
+          "with",
+          "toResponse"
+        ],
+        "traits": [
+          "App\\Http\\Resources\\BaseResourceCollection"
+        ],
+        "implements": [],
+        "extends": "BaseResourceCollection"
+      },
+      {
+        "file": "app/Http/Resources/Organization/OrganizationResource.php",
+        "type": "resource",
+        "namespace": "App\\Http\\Resources\\Organization",
+        "className": "OrganizationResource",
+        "fullName": "App\\Http\\Resources\\Organization\\OrganizationResource",
+        "methods": [
+          "toArray",
+          "with"
+        ],
+        "traits": [
+          "Illuminate\\Http\\Resources\\Json\\JsonResource",
+          "App\\Http\\Resources\\Shop\\ShopResource",
+          "App\\Http\\Resources\\User\\UserResource"
+        ],
+        "implements": [],
+        "extends": "JsonResource"
+      },
+      {
+        "file": "app/Http/Resources/Organization/OrganizationCollection.php",
+        "type": "resource",
+        "namespace": "App\\Http\\Resources\\Organization",
+        "className": "OrganizationCollection",
+        "fullName": "App\\Http\\Resources\\Organization\\OrganizationCollection",
+        "methods": [
+          "toArray"
+        ],
+        "traits": [
+          "App\\Http\\Resources\\BaseResourceCollection"
+        ],
+        "implements": [],
+        "extends": "BaseResourceCollection"
+      },
+      {
+        "file": "app/Http/Resources/Order/OrderResource.php",
+        "type": "resource",
+        "namespace": "App\\Http\\Resources\\Order",
+        "className": "OrderResource",
+        "fullName": "App\\Http\\Resources\\Order\\OrderResource",
+        "methods": [
+          "toArray"
+        ],
+        "traits": [
+          "Illuminate\\Http\\Resources\\Json\\JsonResource"
+        ],
+        "implements": [],
+        "extends": "JsonResource"
+      },
+      {
+        "file": "app/Http/Resources/Order/OrderItemResource.php",
+        "type": "resource",
+        "namespace": "App\\Http\\Resources\\Order",
+        "className": "OrderItemResource",
+        "fullName": "App\\Http\\Resources\\Order\\OrderItemResource",
+        "methods": [
+          "toArray"
+        ],
+        "traits": [
+          "Illuminate\\Http\\Resources\\Json\\JsonResource"
+        ],
+        "implements": [],
+        "extends": "JsonResource"
+      },
+      {
+        "file": "app/Http/Resources/Order/OrderCollection.php",
+        "type": "resource",
+        "namespace": "App\\Http\\Resources\\Order",
+        "className": "OrderCollection",
+        "fullName": "App\\Http\\Resources\\Order\\OrderCollection",
+        "methods": [
+          "toArray"
+        ],
+        "traits": [
+          "App\\Http\\Resources\\BaseResourceCollection"
+        ],
+        "implements": [],
+        "extends": "BaseResourceCollection"
+      },
+      {
+        "file": "app/Http/Resources/Design/DesignResource.php",
+        "type": "resource",
+        "namespace": "App\\Http\\Resources\\Design",
+        "className": "DesignResource",
+        "fullName": "App\\Http\\Resources\\Design\\DesignResource",
+        "methods": [
+          "toArray",
+          "with"
+        ],
+        "traits": [
+          "Illuminate\\Http\\Request",
+          "Illuminate\\Http\\Resources\\Json\\JsonResource",
+          "Illuminate\\Support\\Facades\\Storage"
+        ],
+        "implements": [],
+        "extends": "JsonResource"
+      },
+      {
+        "file": "app/Http/Resources/Design/DesignCollection.php",
+        "type": "resource",
+        "namespace": "App\\Http\\Resources\\Design",
+        "className": "DesignCollection",
+        "fullName": "App\\Http\\Resources\\Design\\DesignCollection",
+        "methods": [
+          "toArray"
+        ],
+        "traits": [
+          "App\\Http\\Resources\\BaseResourceCollection"
+        ],
+        "implements": [],
+        "extends": "BaseResourceCollection"
+      },
+      {
+        "file": "app/Http/Resources/Category/CategoryResource.php",
+        "type": "resource",
+        "namespace": "App\\Http\\Resources\\Category",
+        "className": "CategoryResource",
+        "fullName": "App\\Http\\Resources\\Category\\CategoryResource",
+        "methods": [
+          "toArray",
+          "with"
+        ],
+        "traits": [
+          "Illuminate\\Http\\Request",
+          "Illuminate\\Http\\Resources\\Json\\JsonResource"
+        ],
+        "implements": [],
+        "extends": "JsonResource"
+      },
+      {
+        "file": "app/Http/Resources/Category/CategoryCollection.php",
+        "type": "resource",
+        "namespace": "App\\Http\\Resources\\Category",
+        "className": "CategoryCollection",
+        "fullName": "App\\Http\\Resources\\Category\\CategoryCollection",
+        "methods": [
+          "toArray"
+        ],
+        "traits": [
+          "App\\Http\\Resources\\BaseResourceCollection"
+        ],
+        "implements": [],
+        "extends": "BaseResourceCollection"
+      }
+    ],
+    "migrations": [
+      {
+        "file": "database/migrations/2025_08_12_add_archived_at_to_products.php",
+        "tables": []
+      },
+      {
+        "file": "database/migrations/2025_08_12_180229_add_missing_columns_to_products_table.php",
+        "tables": [],
+        "timestamp": "2025_08_12_180229",
+        "description": "add_missing_columns_to_products_table"
+      },
+      {
+        "file": "database/migrations/2025_08_12_163140_update_categories_table_to_match_specifications.php",
+        "tables": [],
+        "timestamp": "2025_08_12_163140",
+        "description": "update_categories_table_to_match_specifications"
+      },
+      {
+        "file": "database/migrations/2025_08_12_163137_add_shop_id_to_designs_table.php",
+        "tables": [],
+        "timestamp": "2025_08_12_163137",
+        "description": "add_shop_id_to_designs_table"
+      },
+      {
+        "file": "database/migrations/2025_08_12_162139_modify_customers_table_to_basic_structure.php",
+        "tables": [],
+        "timestamp": "2025_08_12_162139",
+        "description": "modify_customers_table_to_basic_structure"
+      },
+      {
+        "file": "database/migrations/2025_08_12_154716_create_permissions_tables.php",
+        "tables": [
+          "roles",
+          "permissions",
+          "role_permissions",
+          "user_roles",
+          "user_permissions"
+        ],
+        "timestamp": "2025_08_12_154716",
+        "description": "create_permissions_tables"
+      },
+      {
+        "file": "database/migrations/2025_08_12_000007_create_product_categories_table.php",
+        "tables": [
+          "product_categories"
+        ],
+        "timestamp": "2025_08_12_000007",
+        "description": "create_product_categories_table"
+      },
+      {
+        "file": "database/migrations/2025_08_12_000006_update_categories_for_google_import.php",
+        "tables": [],
+        "timestamp": "2025_08_12_000006",
+        "description": "update_categories_for_google_import"
+      },
+      {
+        "file": "database/migrations/2025_08_12_000005_create_product_designs_table.php",
+        "tables": [
+          "product_designs"
+        ],
+        "timestamp": "2025_08_12_000005",
+        "description": "create_product_designs_table"
+      },
+      {
+        "file": "database/migrations/2025_08_12_000004_create_order_items_table.php",
+        "tables": [
+          "order_items"
+        ],
+        "timestamp": "2025_08_12_000004",
+        "description": "create_order_items_table"
+      },
+      {
+        "file": "database/migrations/2025_08_12_000003_create_designs_table.php",
+        "tables": [
+          "designs"
+        ],
+        "timestamp": "2025_08_12_000003",
+        "description": "create_designs_table"
+      },
+      {
+        "file": "database/migrations/2025_08_12_000002_create_orders_table.php",
+        "tables": [
+          "orders"
+        ],
+        "timestamp": "2025_08_12_000002",
+        "description": "create_orders_table"
+      },
+      {
+        "file": "database/migrations/2025_08_12_000001_create_customers_table.php",
+        "tables": [
+          "customers"
+        ],
+        "timestamp": "2025_08_12_000001",
+        "description": "create_customers_table"
+      },
+      {
+        "file": "database/migrations/2025_08_11_000002_create_products_table.php",
+        "tables": [
+          "products"
+        ],
+        "timestamp": "2025_08_11_000002",
+        "description": "create_products_table"
+      },
+      {
+        "file": "database/migrations/2025_08_11_000001_create_categories_table.php",
+        "tables": [
+          "categories"
+        ],
+        "timestamp": "2025_08_11_000001",
+        "description": "create_categories_table"
+      },
+      {
+        "file": "database/migrations/2025_08_10_162244_create_shop_users_table.php",
+        "tables": [
+          "shop_users"
+        ],
+        "timestamp": "2025_08_10_162244",
+        "description": "create_shop_users_table"
+      },
+      {
+        "file": "database/migrations/2025_08_10_162239_create_organization_users_table.php",
+        "tables": [
+          "organization_users"
+        ],
+        "timestamp": "2025_08_10_162239",
+        "description": "create_organization_users_table"
+      },
+      {
+        "file": "database/migrations/2025_08_10_162233_add_super_admin_to_users_table.php",
+        "tables": [],
+        "timestamp": "2025_08_10_162233",
+        "description": "add_super_admin_to_users_table"
+      },
+      {
+        "file": "database/migrations/2025_08_10_162228_create_shops_table.php",
+        "tables": [
+          "shops"
+        ],
+        "timestamp": "2025_08_10_162228",
+        "description": "create_shops_table"
+      },
+      {
+        "file": "database/migrations/2025_08_10_162222_create_organizations_table.php",
+        "tables": [
+          "organizations"
+        ],
+        "timestamp": "2025_08_10_162222",
+        "description": "create_organizations_table"
+      },
+      {
+        "file": "database/migrations/0001_01_01_000002_create_jobs_table.php",
+        "tables": [
+          "jobs",
+          "job_batches",
+          "failed_jobs"
+        ],
+        "timestamp": "0001_01_01_000002",
+        "description": "create_jobs_table"
+      },
+      {
+        "file": "database/migrations/0001_01_01_000001_create_cache_table.php",
+        "tables": [
+          "cache",
+          "cache_locks"
+        ],
+        "timestamp": "0001_01_01_000001",
+        "description": "create_cache_table"
+      },
+      {
+        "file": "database/migrations/0001_01_01_000000_create_users_table.php",
+        "tables": [
+          "users",
+          "password_reset_tokens",
+          "sessions"
+        ],
+        "timestamp": "0001_01_01_000000",
+        "description": "create_users_table"
+      }
+    ],
+    "routes": [
+      {
+        "method": "GET",
+        "path": "/",
+        "handler": "function () {\n    // If user is already authenticated, redirect to dashboard\n    if (auth()->check()) {\n        return redirect()->route('dashboard');\n    }\n    \n    // Otherwise, redirect to login page\n    return redirect()->route('login');\n});\n\nRoute::get('/dashboard', function () {\n    // Redirect to appropriate dashboard based on user role\n    if (auth()->user()->is_super_admin) {\n        return redirect()->route('super-admin.dashboard');\n    }\n    \n    // Get user's first organization\n    $organization = auth()->user()->organizations()->first();\n    if ($organization) {\n        return redirect()->route('organization.dashboard', $organization->id);\n    }\n    \n    return Inertia::render('Dashboard');\n})->middleware(['auth', 'verified'",
+        "file": "routes/web.php",
+        "middleware": "auth"
+      },
+      {
+        "method": "GET",
+        "path": "/profile",
+        "handler": "ProfileController::class, 'edit'",
+        "file": "routes/web.php",
+        "middleware": "auth"
+      },
+      {
+        "method": "PATCH",
+        "path": "/profile",
+        "handler": "ProfileController::class, 'update'",
+        "file": "routes/web.php",
+        "middleware": "auth"
+      },
+      {
+        "method": "DELETE",
+        "path": "/profile",
+        "handler": "ProfileController::class, 'destroy'",
+        "file": "routes/web.php",
+        "middleware": "auth"
+      },
+      {
+        "method": "GET",
+        "path": "/",
+        "handler": "SuperAdminController::class, 'index'",
+        "file": "routes/web.php",
+        "middleware": "auth"
+      },
+      {
+        "method": "GET",
+        "path": "/organizations",
+        "handler": "SuperAdminController::class, 'organizations'",
+        "file": "routes/web.php",
+        "middleware": "auth"
+      },
+      {
+        "method": "GET",
+        "path": "/organizations/create",
+        "handler": "SuperAdminController::class, 'createOrganization'",
+        "file": "routes/web.php",
+        "middleware": "auth"
+      },
+      {
+        "method": "POST",
+        "path": "/organizations",
+        "handler": "SuperAdminController::class, 'storeOrganization'",
+        "file": "routes/web.php",
+        "middleware": "auth"
+      },
+      {
+        "method": "GET",
+        "path": "/organizations/{organization}/edit",
+        "handler": "SuperAdminController::class, 'editOrganization'",
+        "file": "routes/web.php",
+        "middleware": "auth"
+      },
+      {
+        "method": "PATCH",
+        "path": "/organizations/{organization}",
+        "handler": "SuperAdminController::class, 'updateOrganization'",
+        "file": "routes/web.php",
+        "middleware": "auth"
+      },
+      {
+        "method": "DELETE",
+        "path": "/organizations/{organization}",
+        "handler": "SuperAdminController::class, 'destroyOrganization'",
+        "file": "routes/web.php",
+        "middleware": "auth"
+      },
+      {
+        "method": "GET",
+        "path": "/users",
+        "handler": "SuperAdminController::class, 'users'",
+        "file": "routes/web.php",
+        "middleware": "auth"
+      },
+      {
+        "method": "GET",
+        "path": "/analytics",
+        "handler": "SuperAdminController::class, 'analytics'",
+        "file": "routes/web.php",
+        "middleware": "auth"
+      },
+      {
+        "method": "GET",
+        "path": "/settings",
+        "handler": "SuperAdminController::class, 'settings'",
+        "file": "routes/web.php",
+        "middleware": "auth"
+      },
+      {
+        "method": "GET",
+        "path": "/audit-logs",
+        "handler": "SuperAdminController::class, 'auditLogs'",
+        "file": "routes/web.php",
+        "middleware": "auth"
+      },
+      {
+        "method": "GET",
+        "path": "/",
+        "handler": "OrganizationController::class, 'dashboard'",
+        "file": "routes/web.php",
+        "middleware": "auth"
+      },
+      {
+        "method": "GET",
+        "path": "/shops",
+        "handler": "OrganizationController::class, 'shops'",
+        "file": "routes/web.php",
+        "middleware": "auth"
+      },
+      {
+        "method": "GET",
+        "path": "/shops/create",
+        "handler": "OrganizationController::class, 'createShop'",
+        "file": "routes/web.php",
+        "middleware": "auth"
+      },
+      {
+        "method": "POST",
+        "path": "/shops",
+        "handler": "OrganizationController::class, 'storeShop'",
+        "file": "routes/web.php",
+        "middleware": "auth"
+      },
+      {
+        "method": "GET",
+        "path": "/users",
+        "handler": "OrganizationController::class, 'users'",
+        "file": "routes/web.php",
+        "middleware": "auth"
+      },
+      {
+        "method": "GET",
+        "path": "/users/create",
+        "handler": "OrganizationController::class, 'createUser'",
+        "file": "routes/web.php",
+        "middleware": "auth"
+      },
+      {
+        "method": "POST",
+        "path": "/users",
+        "handler": "OrganizationController::class, 'storeUser'",
+        "file": "routes/web.php",
+        "middleware": "auth"
+      },
+      {
+        "method": "GET",
+        "path": "/users/{user}/edit",
+        "handler": "OrganizationController::class, 'editUser'",
+        "file": "routes/web.php",
+        "middleware": "auth"
+      },
+      {
+        "method": "PATCH",
+        "path": "/users/{user}",
+        "handler": "OrganizationController::class, 'updateUser'",
+        "file": "routes/web.php",
+        "middleware": "auth"
+      },
+      {
+        "method": "DELETE",
+        "path": "/users/{user}",
+        "handler": "OrganizationController::class, 'destroyUser'",
+        "file": "routes/web.php",
+        "middleware": "auth"
+      },
+      {
+        "method": "GET",
+        "path": "/settings",
+        "handler": "OrganizationController::class, 'settings'",
+        "file": "routes/web.php",
+        "middleware": "auth"
+      },
+      {
+        "method": "PATCH",
+        "path": "/settings",
+        "handler": "OrganizationController::class, 'updateSettings'",
+        "file": "routes/web.php",
+        "middleware": "auth"
+      },
+      {
+        "method": "GET",
+        "path": "/billing",
+        "handler": "OrganizationController::class, 'billing'",
+        "file": "routes/web.php",
+        "middleware": "auth"
+      },
+      {
+        "method": "GET",
+        "path": "/analytics",
+        "handler": "OrganizationController::class, 'analytics'",
+        "file": "routes/web.php",
+        "middleware": "auth"
+      },
+      {
+        "method": "GET",
+        "path": "/",
+        "handler": "ShopController::class, 'dashboard'",
+        "file": "routes/web.php",
+        "middleware": "auth"
+      },
+      {
+        "method": "GET",
+        "path": "/products",
+        "handler": "ShopController::class, 'products'",
+        "file": "routes/web.php",
+        "middleware": "auth"
+      },
+      {
+        "method": "GET",
+        "path": "/products/create",
+        "handler": "ShopController::class, 'createProduct'",
+        "file": "routes/web.php",
+        "middleware": "auth"
+      },
+      {
+        "method": "POST",
+        "path": "/products",
+        "handler": "ShopController::class, 'storeProduct'",
+        "file": "routes/web.php",
+        "middleware": "auth"
+      },
+      {
+        "method": "GET",
+        "path": "/products/{product}/edit",
+        "handler": "ShopController::class, 'editProduct'",
+        "file": "routes/web.php",
+        "middleware": "auth"
+      },
+      {
+        "method": "PATCH",
+        "path": "/products/{product}",
+        "handler": "ShopController::class, 'updateProduct'",
+        "file": "routes/web.php",
+        "middleware": "auth"
+      },
+      {
+        "method": "DELETE",
+        "path": "/products/{product}",
+        "handler": "ShopController::class, 'destroyProduct'",
+        "file": "routes/web.php",
+        "middleware": "auth"
+      },
+      {
+        "method": "GET",
+        "path": "/orders",
+        "handler": "ShopController::class, 'orders'",
+        "file": "routes/web.php",
+        "middleware": "auth"
+      },
+      {
+        "method": "GET",
+        "path": "/orders/{order}",
+        "handler": "ShopController::class, 'showOrder'",
+        "file": "routes/web.php",
+        "middleware": "auth"
+      },
+      {
+        "method": "PATCH",
+        "path": "/orders/{order}/status",
+        "handler": "ShopController::class, 'updateOrderStatus'",
+        "file": "routes/web.php",
+        "middleware": "auth"
+      },
+      {
+        "method": "GET",
+        "path": "/customers",
+        "handler": "ShopController::class, 'customers'",
+        "file": "routes/web.php",
+        "middleware": "auth"
+      },
+      {
+        "method": "GET",
+        "path": "/customers/{customer}",
+        "handler": "ShopController::class, 'showCustomer'",
+        "file": "routes/web.php",
+        "middleware": "auth"
+      },
+      {
+        "method": "GET",
+        "path": "/analytics",
+        "handler": "ShopController::class, 'analytics'",
+        "file": "routes/web.php",
+        "middleware": "auth"
+      },
+      {
+        "method": "GET",
+        "path": "/settings",
+        "handler": "ShopController::class, 'settings'",
+        "file": "routes/web.php",
+        "middleware": "auth"
+      },
+      {
+        "method": "PATCH",
+        "path": "/settings",
+        "handler": "ShopController::class, 'updateSettings'",
+        "file": "routes/web.php",
+        "middleware": "auth"
+      },
+      {
+        "method": "GET",
+        "path": "/inventory",
+        "handler": "ShopController::class, 'inventory'",
+        "file": "routes/web.php",
+        "middleware": "auth"
+      },
+      {
+        "method": "GET",
+        "path": "/promotions",
+        "handler": "ShopController::class, 'promotions'",
+        "file": "routes/web.php",
+        "middleware": "auth"
+      },
+      {
+        "method": "GET",
+        "path": "/",
+        "handler": "'index')->name('index');\n            Route::get('/create', 'create')->name('create');\n            Route::post('/', 'store')->name('store');\n            Route::get('/{product}/edit', 'edit')->name('edit');\n            Route::patch('/{product}', 'update')->name('update');\n            Route::post('/{product}/archive', 'archive')->name('archive');\n            Route::post('/{product}/restore', 'restore')->name('restore');\n            Route::post('/bulk-archive', 'bulkArchive')->name('bulk-archive');\n            Route::post('/bulk-restore', 'bulkRestore')->name('bulk-restore');\n        });\n\n        // Enhanced Order Management with Review & Commission\n        Route::controller(ShopOrderController::class)->prefix('orders')->name('orders.')->group(function () {\n            Route::get('/', 'index')->name('index');\n            Route::get('/{order}', 'show')->name('show');\n            Route::post('/{order}/review', 'review')->name('review');\n            Route::patch('/{order}/status', 'updateStatus')->name('update-status');\n            Route::get('/commission/report', 'commission')->name('commission');\n            Route::post('/bulk-review', 'bulkReview')->name('bulk-review');\n        });\n\n        // Enhanced Customer Management with Archive & Segments\n        Route::controller(ShopCustomerController::class)->prefix('customers')->name('customers.')->group(function () {\n            Route::get('/', 'index')->name('index');\n            Route::get('/create', 'create')->name('create');\n            Route::post('/', 'store')->name('store');\n            Route::get('/{customer}', 'show')->name('show');\n            Route::get('/{customer}/edit', 'edit')->name('edit');\n            Route::patch('/{customer}', 'update')->name('update');\n            Route::post('/{customer}/archive', 'archive')->name('archive');\n            Route::post('/{customer}/restore', 'restore')->name('restore');\n            Route::get('/segments/analysis', 'segments')->name('segments');\n            Route::post('/segments/update', 'updateSegments')->name('update-segments');\n        });\n\n        // Category Management with Google Import\n        Route::controller(ShopCategoryController::class)->prefix('categories')->name('categories.')->group(function () {\n            Route::get('/', 'index')->name('index');\n            Route::get('/import', 'import')->name('import');\n            Route::post('/import/google', 'importFromGoogle')->name('import-google');\n            Route::post('/import/preview', 'preview')->name('import-preview');\n            Route::get('/{category}', 'show')->name('show');\n            Route::post('/{category}/products', 'assignProducts')->name('assign-products');\n            Route::delete('/{category}/products', 'removeProducts')->name('remove-products');\n            Route::get('/hierarchy/view', 'hierarchy')->name('hierarchy');\n        });\n\n        // Design Management with Approval Workflow\n        Route::controller(ShopDesignController::class)->prefix('designs')->name('designs.')->group(function () {\n            Route::get('/', 'index')->name('index');\n            Route::get('/create', 'create')->name('create');\n            Route::post('/', 'store')->name('store');\n            Route::get('/{design}', 'show')->name('show');\n            Route::get('/{design}/edit', 'edit')->name('edit');\n            Route::patch('/{design}', 'update')->name('update');\n            Route::post('/{design}/approve', 'approve')->name('approve');\n            Route::post('/{design}/reject', 'reject')->name('reject');\n            Route::get('/earnings/report', 'earnings')->name('earnings');\n            Route::post('/bulk-approve', 'bulkApprove')->name('bulk-approve');\n            Route::post('/bulk-reject', 'bulkReject')->name('bulk-reject');\n        });\n    });\n}",
+        "file": "routes/web.php",
+        "middleware": "auth"
+      },
+      {
+        "method": "GET",
+        "path": "login",
+        "handler": "AuthenticatedSessionController::class, 'create'",
+        "file": "routes/auth.php",
+        "middleware": "guest"
+      },
+      {
+        "method": "POST",
+        "path": "login",
+        "handler": "AuthenticatedSessionController::class, 'store'",
+        "file": "routes/auth.php",
+        "middleware": "guest"
+      },
+      {
+        "method": "POST",
+        "path": "logout",
+        "handler": "AuthenticatedSessionController::class, 'destroy'",
+        "file": "routes/auth.php",
+        "middleware": "guest"
+      },
+      {
+        "method": "GET",
+        "path": "/health",
+        "handler": "function () {\n    return response()->json([\n        'status' => 'healthy',\n        'timestamp' => now()->toISOString(),\n        'version' => config('app.version', '1.0.0'),",
+        "file": "routes/api.php",
+        "middleware": "throttle:api"
+      },
+      {
+        "method": "POST",
+        "path": "/login",
+        "handler": "\\App\\Http\\Controllers\\Api\\V1\\AuthController::class, 'login'",
+        "file": "routes/api.php",
+        "middleware": "throttle:api"
+      },
+      {
+        "method": "POST",
+        "path": "/register",
+        "handler": "\\App\\Http\\Controllers\\Api\\V1\\AuthController::class, 'register'",
+        "file": "routes/api.php",
+        "middleware": "throttle:api"
+      },
+      {
+        "method": "POST",
+        "path": "/forgot-password",
+        "handler": "\\App\\Http\\Controllers\\Api\\V1\\AuthController::class, 'forgotPassword'",
+        "file": "routes/api.php",
+        "middleware": "throttle:api"
+      },
+      {
+        "method": "POST",
+        "path": "/reset-password",
+        "handler": "\\App\\Http\\Controllers\\Api\\V1\\AuthController::class, 'resetPassword'",
+        "file": "routes/api.php",
+        "middleware": "throttle:api"
+      },
+      {
+        "method": "POST",
+        "path": "/logout",
+        "handler": "\\App\\Http\\Controllers\\Api\\V1\\AuthController::class, 'logout'",
+        "file": "routes/api.php",
+        "middleware": "throttle:api"
+      },
+      {
+        "method": "GET",
+        "path": "/user",
+        "handler": "\\App\\Http\\Controllers\\Api\\V1\\AuthController::class, 'user'",
+        "file": "routes/api.php",
+        "middleware": "throttle:api"
+      },
+      {
+        "method": "GET",
+        "path": "/",
+        "handler": "\\App\\Http\\Controllers\\Api\\V1\\ProfileController::class, 'show'",
+        "file": "routes/api.php",
+        "middleware": "throttle:api"
+      },
+      {
+        "method": "PUT",
+        "path": "/",
+        "handler": "\\App\\Http\\Controllers\\Api\\V1\\ProfileController::class, 'update'",
+        "file": "routes/api.php",
+        "middleware": "throttle:api"
+      },
+      {
+        "method": "PUT",
+        "path": "/password",
+        "handler": "\\App\\Http\\Controllers\\Api\\V1\\ProfileController::class, 'updatePassword'",
+        "file": "routes/api.php",
+        "middleware": "throttle:api"
+      },
+      {
+        "method": "DELETE",
+        "path": "/avatar",
+        "handler": "\\App\\Http\\Controllers\\Api\\V1\\ProfileController::class, 'deleteAvatar'",
+        "file": "routes/api.php",
+        "middleware": "throttle:api"
+      },
+      {
+        "method": "APIRESOURCE",
+        "path": "organizations",
+        "handler": "\\App\\Http\\Controllers\\Api\\V1\\OrganizationController::class);\n            // Route::prefix('organizations/{organization}')->name('organizations.')->group(function () {\n            //     Route::get('/shops', [\\App\\Http\\Controllers\\Api\\V1\\OrganizationShopController::class, 'index'",
+        "file": "routes/api.php",
+        "middleware": "throttle:api"
+      },
+      {
+        "method": "POST",
+        "path": "/shops",
+        "handler": "\\App\\Http\\Controllers\\Api\\V1\\OrganizationShopController::class, 'store'",
+        "file": "routes/api.php",
+        "middleware": "throttle:api"
+      },
+      {
+        "method": "GET",
+        "path": "/users",
+        "handler": "\\App\\Http\\Controllers\\Api\\V1\\OrganizationUserController::class, 'index'",
+        "file": "routes/api.php",
+        "middleware": "throttle:api"
+      },
+      {
+        "method": "POST",
+        "path": "/users",
+        "handler": "\\App\\Http\\Controllers\\Api\\V1\\OrganizationUserController::class, 'store'",
+        "file": "routes/api.php",
+        "middleware": "throttle:api"
+      },
+      {
+        "method": "PUT",
+        "path": "/users/{user}",
+        "handler": "\\App\\Http\\Controllers\\Api\\V1\\OrganizationUserController::class, 'update'",
+        "file": "routes/api.php",
+        "middleware": "throttle:api"
+      },
+      {
+        "method": "DELETE",
+        "path": "/users/{user}",
+        "handler": "\\App\\Http\\Controllers\\Api\\V1\\OrganizationUserController::class, 'destroy'",
+        "file": "routes/api.php",
+        "middleware": "throttle:api"
+      },
+      {
+        "method": "GET",
+        "path": "/stats",
+        "handler": "\\App\\Http\\Controllers\\Api\\V1\\OrganizationController::class, 'stats'",
+        "file": "routes/api.php",
+        "middleware": "throttle:api"
+      },
+      {
+        "method": "GET",
+        "path": "/settings",
+        "handler": "\\App\\Http\\Controllers\\Api\\V1\\OrganizationController::class, 'settings'",
+        "file": "routes/api.php",
+        "middleware": "throttle:api"
+      },
+      {
+        "method": "PUT",
+        "path": "/settings",
+        "handler": "\\App\\Http\\Controllers\\Api\\V1\\OrganizationController::class, 'updateSettings'",
+        "file": "routes/api.php",
+        "middleware": "throttle:api"
+      },
+      {
+        "method": "APIRESOURCE",
+        "path": "shops",
+        "handler": "\\App\\Http\\Controllers\\Api\\V1\\ShopController::class);\n            // Route::prefix('shops/{shop}')->name('shops.')->group(function () {\n            //     Route::get('/products', [\\App\\Http\\Controllers\\Api\\V1\\ShopProductController::class, 'index'",
+        "file": "routes/api.php",
+        "middleware": "throttle:api"
+      },
+      {
+        "method": "POST",
+        "path": "/products",
+        "handler": "\\App\\Http\\Controllers\\Api\\V1\\ShopProductController::class, 'store'",
+        "file": "routes/api.php",
+        "middleware": "throttle:api"
+      },
+      {
+        "method": "GET",
+        "path": "/orders",
+        "handler": "\\App\\Http\\Controllers\\Api\\V1\\ShopOrderController::class, 'index'",
+        "file": "routes/api.php",
+        "middleware": "throttle:api"
+      },
+      {
+        "method": "GET",
+        "path": "/customers",
+        "handler": "\\App\\Http\\Controllers\\Api\\V1\\ShopCustomerController::class, 'index'",
+        "file": "routes/api.php",
+        "middleware": "throttle:api"
+      },
+      {
+        "method": "GET",
+        "path": "/stats",
+        "handler": "\\App\\Http\\Controllers\\Api\\V1\\ShopController::class, 'stats'",
+        "file": "routes/api.php",
+        "middleware": "throttle:api"
+      },
+      {
+        "method": "GET",
+        "path": "/settings",
+        "handler": "\\App\\Http\\Controllers\\Api\\V1\\ShopController::class, 'settings'",
+        "file": "routes/api.php",
+        "middleware": "throttle:api"
+      },
+      {
+        "method": "PUT",
+        "path": "/settings",
+        "handler": "\\App\\Http\\Controllers\\Api\\V1\\ShopController::class, 'updateSettings'",
+        "file": "routes/api.php",
+        "middleware": "throttle:api"
+      },
+      {
+        "method": "APIRESOURCE",
+        "path": "products",
+        "handler": "\\App\\Http\\Controllers\\Api\\V1\\ProductController::class);\n            \n            // Product archive routes\n            Route::prefix('products')->name('products.')->group(function () {\n                Route::get('/archived', [\\App\\Http\\Controllers\\Api\\V1\\ProductController::class, 'archived'",
+        "file": "routes/api.php",
+        "middleware": "throttle:api"
+      },
+      {
+        "method": "POST",
+        "path": "/{product}/archive",
+        "handler": "\\App\\Http\\Controllers\\Api\\V1\\ProductController::class, 'archive'",
+        "file": "routes/api.php",
+        "middleware": "throttle:api"
+      },
+      {
+        "method": "POST",
+        "path": "/{product}/unarchive",
+        "handler": "\\App\\Http\\Controllers\\Api\\V1\\ProductController::class, 'unarchive'",
+        "file": "routes/api.php",
+        "middleware": "throttle:api"
+      },
+      {
+        "method": "POST",
+        "path": "/bulk-archive",
+        "handler": "\\App\\Http\\Controllers\\Api\\V1\\ProductController::class, 'bulkArchive'",
+        "file": "routes/api.php",
+        "middleware": "throttle:api"
+      },
+      {
+        "method": "POST",
+        "path": "/bulk-unarchive",
+        "handler": "\\App\\Http\\Controllers\\Api\\V1\\ProductController::class, 'bulkUnarchive'",
+        "file": "routes/api.php",
+        "middleware": "throttle:api"
+      },
+      {
+        "method": "GET",
+        "path": "/{product}/stock",
+        "handler": "\\App\\Http\\Controllers\\Api\\V1\\ProductController::class, 'stock'",
+        "file": "routes/api.php",
+        "middleware": "throttle:api"
+      },
+      {
+        "method": "POST",
+        "path": "/{product}/stock",
+        "handler": "\\App\\Http\\Controllers\\Api\\V1\\ProductController::class, 'updateStock'",
+        "file": "routes/api.php",
+        "middleware": "throttle:api"
+      },
+      {
+        "method": "GET",
+        "path": "/",
+        "handler": "\\App\\Http\\Controllers\\Api\\V1\\OrderController::class, 'index'",
+        "file": "routes/api.php",
+        "middleware": "throttle:api"
+      },
+      {
+        "method": "GET",
+        "path": "/{order}",
+        "handler": "\\App\\Http\\Controllers\\Api\\V1\\OrderController::class, 'show'",
+        "file": "routes/api.php",
+        "middleware": "throttle:api"
+      },
+      {
+        "method": "POST",
+        "path": "/{order}/review",
+        "handler": "\\App\\Http\\Controllers\\Api\\V1\\OrderController::class, 'review'",
+        "file": "routes/api.php",
+        "middleware": "throttle:api"
+      },
+      {
+        "method": "GET",
+        "path": "/",
+        "handler": "\\App\\Http\\Controllers\\Api\\V1\\CustomerController::class, 'index'",
+        "file": "routes/api.php",
+        "middleware": "throttle:api"
+      },
+      {
+        "method": "POST",
+        "path": "/",
+        "handler": "\\App\\Http\\Controllers\\Api\\V1\\CustomerController::class, 'store'",
+        "file": "routes/api.php",
+        "middleware": "throttle:api"
+      },
+      {
+        "method": "GET",
+        "path": "/stats",
+        "handler": "\\App\\Http\\Controllers\\Api\\V1\\CustomerController::class, 'stats'",
+        "file": "routes/api.php",
+        "middleware": "throttle:api"
+      },
+      {
+        "method": "GET",
+        "path": "/{customer}",
+        "handler": "\\App\\Http\\Controllers\\Api\\V1\\CustomerController::class, 'show'",
+        "file": "routes/api.php",
+        "middleware": "throttle:api"
+      },
+      {
+        "method": "PUT",
+        "path": "/{customer}",
+        "handler": "\\App\\Http\\Controllers\\Api\\V1\\CustomerController::class, 'update'",
+        "file": "routes/api.php",
+        "middleware": "throttle:api"
+      },
+      {
+        "method": "GET",
+        "path": "/{customer}/orders",
+        "handler": "\\App\\Http\\Controllers\\Api\\V1\\CustomerController::class, 'orders'",
+        "file": "routes/api.php",
+        "middleware": "throttle:api"
+      },
+      {
+        "method": "GET",
+        "path": "/",
+        "handler": "\\App\\Http\\Controllers\\CategoryController::class, 'index'",
+        "file": "routes/api.php",
+        "middleware": "throttle:api"
+      },
+      {
+        "method": "POST",
+        "path": "/{category}/assign-products",
+        "handler": "\\App\\Http\\Controllers\\CategoryController::class, 'assignToProduct'",
+        "file": "routes/api.php",
+        "middleware": "throttle:api"
+      },
+      {
+        "method": "GET",
+        "path": "/",
+        "handler": "\\App\\Http\\Controllers\\DesignController::class, 'index'",
+        "file": "routes/api.php",
+        "middleware": "throttle:api"
+      },
+      {
+        "method": "POST",
+        "path": "/",
+        "handler": "\\App\\Http\\Controllers\\DesignController::class, 'store'",
+        "file": "routes/api.php",
+        "middleware": "throttle:api"
+      },
+      {
+        "method": "GET",
+        "path": "/{design}",
+        "handler": "\\App\\Http\\Controllers\\DesignController::class, 'show'",
+        "file": "routes/api.php",
+        "middleware": "throttle:api"
+      },
+      {
+        "method": "PUT",
+        "path": "/{design}",
+        "handler": "\\App\\Http\\Controllers\\DesignController::class, 'update'",
+        "file": "routes/api.php",
+        "middleware": "throttle:api"
+      },
+      {
+        "method": "POST",
+        "path": "/{design}/associate-products",
+        "handler": "\\App\\Http\\Controllers\\DesignController::class, 'associateWithProduct'",
+        "file": "routes/api.php",
+        "middleware": "throttle:api"
+      },
+      {
+        "method": "APIRESOURCE",
+        "path": "users",
+        "handler": "\\App\\Http\\Controllers\\Api\\V1\\UserController::class);\n            //     Route::put('/users/{user}/activate', [\\App\\Http\\Controllers\\Api\\V1\\UserController::class, 'activate'",
+        "file": "routes/api.php",
+        "middleware": "throttle:api"
+      },
+      {
+        "method": "PUT",
+        "path": "/users/{user}/deactivate",
+        "handler": "\\App\\Http\\Controllers\\Api\\V1\\UserController::class, 'deactivate'",
+        "file": "routes/api.php",
+        "middleware": "throttle:api"
+      },
+      {
+        "method": "PUT",
+        "path": "/users/{user}/role",
+        "handler": "\\App\\Http\\Controllers\\Api\\V1\\UserController::class, 'updateRole'",
+        "file": "routes/api.php",
+        "middleware": "throttle:api"
+      },
+      {
+        "method": "GET",
+        "path": "/dashboard",
+        "handler": "\\App\\Http\\Controllers\\Api\\V1\\Admin\\DashboardController::class, 'index'",
+        "file": "routes/api.php",
+        "middleware": "throttle:api"
+      },
+      {
+        "method": "GET",
+        "path": "/stats",
+        "handler": "\\App\\Http\\Controllers\\Api\\V1\\Admin\\StatsController::class, 'index'",
+        "file": "routes/api.php",
+        "middleware": "throttle:api"
+      },
+      {
+        "method": "GET",
+        "path": "/organizations",
+        "handler": "\\App\\Http\\Controllers\\Api\\V1\\Admin\\OrganizationController::class, 'index'",
+        "file": "routes/api.php",
+        "middleware": "throttle:api"
+      },
+      {
+        "method": "POST",
+        "path": "/organizations",
+        "handler": "\\App\\Http\\Controllers\\Api\\V1\\Admin\\OrganizationController::class, 'store'",
+        "file": "routes/api.php",
+        "middleware": "throttle:api"
+      },
+      {
+        "method": "PUT",
+        "path": "/organizations/{organization}/activate",
+        "handler": "\\App\\Http\\Controllers\\Api\\V1\\Admin\\OrganizationController::class, 'activate'",
+        "file": "routes/api.php",
+        "middleware": "throttle:api"
+      },
+      {
+        "method": "PUT",
+        "path": "/organizations/{organization}/deactivate",
+        "handler": "\\App\\Http\\Controllers\\Api\\V1\\Admin\\OrganizationController::class, 'deactivate'",
+        "file": "routes/api.php",
+        "middleware": "throttle:api"
+      },
+      {
+        "method": "GET",
+        "path": "/users",
+        "handler": "\\App\\Http\\Controllers\\Api\\V1\\Admin\\UserController::class, 'index'",
+        "file": "routes/api.php",
+        "middleware": "throttle:api"
+      },
+      {
+        "method": "GET",
+        "path": "/audit-logs",
+        "handler": "\\App\\Http\\Controllers\\Api\\V1\\Admin\\AuditLogController::class, 'index'",
+        "file": "routes/api.php",
+        "middleware": "throttle:api"
+      },
+      {
+        "method": "GET",
+        "path": "/settings",
+        "handler": "\\App\\Http\\Controllers\\Api\\V1\\Admin\\SettingsController::class, 'index'",
+        "file": "routes/api.php",
+        "middleware": "throttle:api"
+      },
+      {
+        "method": "PUT",
+        "path": "/settings",
+        "handler": "\\App\\Http\\Controllers\\Api\\V1\\Admin\\SettingsController::class, 'update'",
+        "file": "routes/api.php",
+        "middleware": "throttle:api"
+      }
+    ]
+  },
+  "frontend": {
+    "pages": [
+      {
+        "file": "resources/js/Pages/Welcome.jsx",
+        "type": "page",
+        "componentName": "Welcome",
+        "props": [],
+        "imports": [
+          "@inertiajs/react"
+        ],
+        "hasState": false,
+        "hasEffect": false,
+        "isTypescript": false
+      },
+      {
+        "file": "resources/js/Pages/SuperAdmin/Settings.jsx",
+        "type": "page",
+        "componentName": "Settings",
+        "props": [],
+        "imports": [
+          "@inertiajs/react",
+          "@/Layouts/SuperAdminLayout",
+          "@/catalyst/heading",
+          "@/catalyst/text",
+          "@heroicons/react/24/outline"
+        ],
+        "hasState": false,
+        "hasEffect": false,
+        "isTypescript": false
+      },
+      {
+        "file": "resources/js/Pages/SuperAdmin/Dashboard.tsx",
+        "type": "page",
+        "componentName": "Dashboard",
+        "props": [
+          "organizations: Organization[]",
+          "stats: {",
+          "total_organizations?: number",
+          "total_shops?: number",
+          "total_users?: number"
+        ],
+        "imports": [
+          "@inertiajs/react",
+          "@/Layouts/SuperAdminLayout",
+          "@/templates",
+          "@/components/registry",
+          "@/templates/types"
+        ],
+        "hasState": false,
+        "hasEffect": false,
+        "isTypescript": true
+      },
+      {
+        "file": "resources/js/Pages/SuperAdmin/Dashboard.jsx",
+        "type": "page",
+        "componentName": "Dashboard",
+        "props": [],
+        "imports": [
+          "@inertiajs/react",
+          "@/Layouts/SuperAdminLayout",
+          "@/catalyst/badge",
+          "@/catalyst/button",
+          "@/catalyst/divider",
+          "@/catalyst/heading",
+          "@/catalyst/text",
+          "@/catalyst/table"
+        ],
+        "hasState": false,
+        "hasEffect": false,
+        "isTypescript": false
+      },
+      {
+        "file": "resources/js/Pages/SuperAdmin/Analytics.jsx",
+        "type": "page",
+        "componentName": "Analytics",
+        "props": [],
+        "imports": [
+          "@inertiajs/react",
+          "@/Layouts/SuperAdminLayout",
+          "@/catalyst/heading",
+          "@/catalyst/text",
+          "@heroicons/react/24/outline"
+        ],
+        "hasState": false,
+        "hasEffect": false,
+        "isTypescript": false
+      },
+      {
+        "file": "resources/js/Pages/SuperAdmin/Users/Index.jsx",
+        "type": "page",
+        "componentName": "Index",
+        "props": [],
+        "imports": [
+          "@inertiajs/react",
+          "@/Layouts/SuperAdminLayout",
+          "@/catalyst/badge",
+          "@/catalyst/button",
+          "@/catalyst/heading",
+          "@/catalyst/text",
+          "@/catalyst/table",
+          "@/catalyst/avatar"
+        ],
+        "hasState": false,
+        "hasEffect": false,
+        "isTypescript": false
+      },
+      {
+        "file": "resources/js/Pages/SuperAdmin/Organizations/Index.jsx",
+        "type": "page",
+        "componentName": "Index",
+        "props": [],
+        "imports": [
+          "@inertiajs/react",
+          "@/Layouts/SuperAdminLayout",
+          "@/catalyst/badge",
+          "@/catalyst/button",
+          "@/catalyst/heading",
+          "@/catalyst/text",
+          "@/catalyst/table"
+        ],
+        "hasState": false,
+        "hasEffect": false,
+        "isTypescript": false
+      },
+      {
+        "file": "resources/js/Pages/SuperAdmin/Organizations/Create.jsx",
+        "type": "page",
+        "componentName": "Create",
+        "props": [],
+        "imports": [
+          "@inertiajs/react",
+          "@/Layouts/SuperAdminLayout",
+          "@/catalyst/button",
+          "@/catalyst/fieldset",
+          "@/catalyst/heading",
+          "@/catalyst/input",
+          "@/catalyst/text",
+          "@/catalyst/textarea",
+          "@/catalyst/switch"
+        ],
+        "hasState": false,
+        "hasEffect": false,
+        "isTypescript": false
+      },
+      {
+        "file": "resources/js/Pages/Shop/EcommerceDashboard.tsx",
+        "type": "page",
+        "componentName": "EcommerceDashboard",
+        "props": [
+          "stats: {",
+          "totalProducts: number",
+          "activeProducts: number",
+          "archivedProducts: number",
+          "totalOrders: number",
+          "pendingOrders: number",
+          "totalCustomers: number",
+          "activeCustomers: number",
+          "totalRevenue: number",
+          "totalCommissions: number",
+          "pendingCommissions: number",
+          "totalDesigns: number",
+          "approvedDesigns: number"
+        ],
+        "imports": [
+          "react",
+          "@inertiajs/react",
+          "@/Layouts/ShopLayout",
+          "@/catalyst/button",
+          "@/catalyst/badge"
+        ],
+        "hasState": false,
+        "hasEffect": false,
+        "isTypescript": true
+      },
+      {
+        "file": "resources/js/Pages/Shop/Dashboard.tsx",
+        "type": "page",
+        "componentName": "Dashboard",
+        "props": [
+          "organization: any;",
+          "shop: any;",
+          "stats?: any;",
+          "recentOrders?: any[];",
+          "topProducts?: any[];"
+        ],
+        "imports": [
+          "@inertiajs/react",
+          "@/Layouts/ShopLayout",
+          "@/templates",
+          "@/components/registry",
+          "@/templates/types"
+        ],
+        "hasState": false,
+        "hasEffect": false,
+        "isTypescript": true
+      },
+      {
+        "file": "resources/js/Pages/Shop/Products/Index.tsx",
+        "type": "page",
+        "componentName": "Index",
+        "props": [
+          "organization: {",
+          "id: string;",
+          "name: string;"
+        ],
+        "imports": [
+          "react",
+          "@inertiajs/react",
+          "@/Layouts/ShopLayout",
+          "@/catalyst/button",
+          "@/catalyst/badge",
+          "@/catalyst/table",
+          "@/catalyst/heading",
+          "@/catalyst/text",
+          "@/catalyst/divider"
+        ],
+        "hasState": false,
+        "hasEffect": false,
+        "isTypescript": true
+      },
+      {
+        "file": "resources/js/Pages/Shop/Products/Create.tsx",
+        "type": "page",
+        "componentName": "Create",
+        "props": [
+          "organization: {",
+          "id: string;",
+          "name: string;"
+        ],
+        "imports": [
+          "react",
+          "@inertiajs/react",
+          "@/Layouts/ShopLayout",
+          "@/catalyst/button",
+          "@/catalyst/fieldset",
+          "@/catalyst/input",
+          "@/catalyst/textarea",
+          "@/catalyst/select",
+          "@/catalyst/heading",
+          "@/catalyst/text",
+          "@/catalyst/divider"
+        ],
+        "hasState": true,
+        "hasEffect": false,
+        "isTypescript": true
+      },
+      {
+        "file": "resources/js/Pages/Shop/Orders/Index.tsx",
+        "type": "page",
+        "componentName": "Index",
+        "props": [
+          "orders: {",
+          "data: Order[];",
+          "meta: {",
+          "current_page: number;",
+          "last_page: number;",
+          "total: number;"
+        ],
+        "imports": [
+          "react",
+          "@inertiajs/react",
+          "@/Layouts/ShopLayout",
+          "@/catalyst/button",
+          "@/catalyst/badge",
+          "@/catalyst/table",
+          "@/catalyst/heading",
+          "@/catalyst/text",
+          "@/catalyst/divider",
+          "@/catalyst/dialog",
+          "@/catalyst/textarea"
+        ],
+        "hasState": true,
+        "hasEffect": false,
+        "isTypescript": true
+      },
+      {
+        "file": "resources/js/Pages/Shop/Designs/Index.tsx",
+        "type": "page",
+        "componentName": "Index",
+        "props": [
+          "designs: {",
+          "data: Design[];",
+          "meta: {",
+          "current_page: number;",
+          "last_page: number;",
+          "total: number;"
+        ],
+        "imports": [
+          "react",
+          "@inertiajs/react",
+          "@/Layouts/ShopLayout",
+          "@/catalyst/button",
+          "@/catalyst/badge",
+          "@/catalyst/table",
+          "@/catalyst/heading",
+          "@/catalyst/text",
+          "@/catalyst/divider",
+          "@/catalyst/dialog",
+          "@/catalyst/textarea",
+          "@/catalyst/input"
+        ],
+        "hasState": true,
+        "hasEffect": false,
+        "isTypescript": true
+      },
+      {
+        "file": "resources/js/Pages/Shop/Customers/Index.tsx",
+        "type": "page",
+        "componentName": "Index",
+        "props": [
+          "customers: {",
+          "data: Customer[];",
+          "meta: {",
+          "current_page: number;",
+          "last_page: number;",
+          "total: number;"
+        ],
+        "imports": [
+          "react",
+          "@inertiajs/react",
+          "@/Layouts/ShopLayout",
+          "@/catalyst/button",
+          "@/catalyst/badge",
+          "@/catalyst/table",
+          "@/catalyst/heading",
+          "@/catalyst/text",
+          "@/catalyst/divider"
+        ],
+        "hasState": true,
+        "hasEffect": false,
+        "isTypescript": true
+      },
+      {
+        "file": "resources/js/Pages/Shop/Categories/Import.tsx",
+        "type": "page",
+        "componentName": "Import",
+        "props": [
+          "googleApiEnabled: boolean;",
+          "importHistory: ImportHistory[];"
+        ],
+        "imports": [
+          "react",
+          "@inertiajs/react",
+          "@/Layouts/ShopLayout",
+          "@/catalyst/button",
+          "@/catalyst/badge",
+          "@/catalyst/heading",
+          "@/catalyst/text",
+          "@/catalyst/divider",
+          "@/catalyst/input",
+          "@/catalyst/textarea",
+          "@/catalyst/checkbox",
+          "@/catalyst/table"
+        ],
+        "hasState": true,
+        "hasEffect": false,
+        "isTypescript": true
+      },
+      {
+        "file": "resources/js/Pages/Organization/Settings.jsx",
+        "type": "page",
+        "componentName": "Settings",
+        "props": [],
+        "imports": [
+          "@inertiajs/react",
+          "react",
+          "@/Layouts/OrganizationLayout",
+          "@/catalyst/button",
+          "@/catalyst/divider",
+          "@/catalyst/fieldset",
+          "@/catalyst/heading",
+          "@/catalyst/input",
+          "@/catalyst/text",
+          "@/catalyst/textarea",
+          "@/catalyst/switch",
+          "@/catalyst/select"
+        ],
+        "hasState": true,
+        "hasEffect": false,
+        "isTypescript": false
+      },
+      {
+        "file": "resources/js/Pages/Organization/Dashboard.tsx",
+        "type": "page",
+        "componentName": "Dashboard",
+        "props": [
+          "organization: {",
+          "id: string",
+          "slug: string",
+          "name: string"
+        ],
+        "imports": [
+          "@inertiajs/react",
+          "@/Layouts/OrganizationLayout",
+          "@/templates",
+          "@/templates/types"
+        ],
+        "hasState": false,
+        "hasEffect": false,
+        "isTypescript": true
+      },
+      {
+        "file": "resources/js/Pages/Organization/Dashboard.jsx",
+        "type": "page",
+        "componentName": "Dashboard",
+        "props": [],
+        "imports": [
+          "@inertiajs/react",
+          "@/Layouts/OrganizationLayout",
+          "@/catalyst/badge",
+          "@/catalyst/button",
+          "@/catalyst/divider",
+          "@/catalyst/heading",
+          "@/catalyst/text",
+          "@/catalyst/table"
+        ],
+        "hasState": false,
+        "hasEffect": false,
+        "isTypescript": false
+      },
+      {
+        "file": "resources/js/Pages/Organization/Shops/Index.jsx",
+        "type": "page",
+        "componentName": "Index",
+        "props": [],
+        "imports": [
+          "@inertiajs/react",
+          "@/Layouts/OrganizationLayout",
+          "@/catalyst/badge",
+          "@/catalyst/button",
+          "@/catalyst/heading",
+          "@/catalyst/text",
+          "@/catalyst/table"
+        ],
+        "hasState": false,
+        "hasEffect": false,
+        "isTypescript": false
+      },
+      {
+        "file": "resources/js/Pages/Auth/Login.tsx",
+        "type": "page",
+        "componentName": "Login",
+        "props": [
+          "status?: string;",
+          "canResetPassword?: boolean;"
+        ],
+        "imports": [
+          "@inertiajs/react",
+          "@/templates"
+        ],
+        "hasState": false,
+        "hasEffect": false,
+        "isTypescript": true
+      }
+    ],
+    "components": [
+      {
+        "file": "resources/js/Components/textarea.jsx",
+        "type": "component",
+        "componentName": "textarea",
+        "props": [],
+        "imports": [
+          "@headlessui/react",
+          "clsx",
+          "react"
+        ],
+        "hasState": false,
+        "hasEffect": false,
+        "isTypescript": false
+      },
+      {
+        "file": "resources/js/Components/text.jsx",
+        "type": "component",
+        "componentName": "text",
+        "props": [],
+        "imports": [
+          "clsx",
+          "./link"
+        ],
+        "hasState": false,
+        "hasEffect": false,
+        "isTypescript": false
+      },
+      {
+        "file": "resources/js/Components/table.jsx",
+        "type": "component",
+        "componentName": "table",
+        "props": [],
+        "imports": [
+          "clsx",
+          "react",
+          "./link"
+        ],
+        "hasState": true,
+        "hasEffect": false,
+        "isTypescript": false
+      },
+      {
+        "file": "resources/js/Components/switch.jsx",
+        "type": "component",
+        "componentName": "switch",
+        "props": [],
+        "imports": [
+          "@headlessui/react",
+          "clsx"
+        ],
+        "hasState": false,
+        "hasEffect": false,
+        "isTypescript": false
+      },
+      {
+        "file": "resources/js/Components/stacked-layout.jsx",
+        "type": "component",
+        "componentName": "stacked-layout",
+        "props": [],
+        "imports": [
+          "@headlessui/react",
+          "react",
+          "./navbar"
+        ],
+        "hasState": true,
+        "hasEffect": false,
+        "isTypescript": false
+      },
+      {
+        "file": "resources/js/Components/sidebar.jsx",
+        "type": "component",
+        "componentName": "sidebar",
+        "props": [],
+        "imports": [
+          "@headlessui/react",
+          "clsx",
+          "motion/react",
+          "react",
+          "./button",
+          "./link"
+        ],
+        "hasState": false,
+        "hasEffect": false,
+        "isTypescript": false
+      },
+      {
+        "file": "resources/js/Components/sidebar-layout.jsx",
+        "type": "component",
+        "componentName": "sidebar-layout",
+        "props": [],
+        "imports": [
+          "@headlessui/react",
+          "react",
+          "./navbar"
+        ],
+        "hasState": true,
+        "hasEffect": false,
+        "isTypescript": false
+      },
+      {
+        "file": "resources/js/Components/select.jsx",
+        "type": "component",
+        "componentName": "select",
+        "props": [],
+        "imports": [
+          "@headlessui/react",
+          "clsx",
+          "react"
+        ],
+        "hasState": false,
+        "hasEffect": false,
+        "isTypescript": false
+      },
+      {
+        "file": "resources/js/Components/radio.jsx",
+        "type": "component",
+        "componentName": "radio",
+        "props": [],
+        "imports": [
+          "@headlessui/react",
+          "clsx"
+        ],
+        "hasState": false,
+        "hasEffect": false,
+        "isTypescript": false
+      },
+      {
+        "file": "resources/js/Components/pagination.jsx",
+        "type": "component",
+        "componentName": "pagination",
+        "props": [],
+        "imports": [
+          "clsx",
+          "./button"
+        ],
+        "hasState": false,
+        "hasEffect": false,
+        "isTypescript": false
+      },
+      {
+        "file": "resources/js/Components/navbar.jsx",
+        "type": "component",
+        "componentName": "navbar",
+        "props": [],
+        "imports": [
+          "@headlessui/react",
+          "clsx",
+          "motion/react",
+          "react",
+          "./button",
+          "./link"
+        ],
+        "hasState": false,
+        "hasEffect": false,
+        "isTypescript": false
+      },
+      {
+        "file": "resources/js/Components/listbox.jsx",
+        "type": "component",
+        "componentName": "listbox",
+        "props": [],
+        "imports": [
+          "@headlessui/react",
+          "clsx",
+          "react"
+        ],
+        "hasState": false,
+        "hasEffect": false,
+        "isTypescript": false
+      },
+      {
+        "file": "resources/js/Components/link.jsx",
+        "type": "component",
+        "componentName": "link",
+        "props": [],
+        "imports": [
+          "@headlessui/react",
+          "@inertiajs/react",
+          "react"
+        ],
+        "hasState": false,
+        "hasEffect": false,
+        "isTypescript": false
+      },
+      {
+        "file": "resources/js/Components/input.jsx",
+        "type": "component",
+        "componentName": "input",
+        "props": [],
+        "imports": [
+          "@headlessui/react",
+          "clsx",
+          "react"
+        ],
+        "hasState": false,
+        "hasEffect": false,
+        "isTypescript": false
+      },
+      {
+        "file": "resources/js/Components/heading.jsx",
+        "type": "component",
+        "componentName": "heading",
+        "props": [],
+        "imports": [
+          "clsx"
+        ],
+        "hasState": false,
+        "hasEffect": false,
+        "isTypescript": false
+      },
+      {
+        "file": "resources/js/Components/fieldset.jsx",
+        "type": "component",
+        "componentName": "fieldset",
+        "props": [],
+        "imports": [
+          "@headlessui/react",
+          "clsx"
+        ],
+        "hasState": false,
+        "hasEffect": false,
+        "isTypescript": false
+      },
+      {
+        "file": "resources/js/Components/dropdown.jsx",
+        "type": "component",
+        "componentName": "dropdown",
+        "props": [],
+        "imports": [
+          "@headlessui/react",
+          "clsx",
+          "./button",
+          "./link"
+        ],
+        "hasState": false,
+        "hasEffect": false,
+        "isTypescript": false
+      },
+      {
+        "file": "resources/js/Components/divider.jsx",
+        "type": "component",
+        "componentName": "divider",
+        "props": [],
+        "imports": [
+          "clsx"
+        ],
+        "hasState": false,
+        "hasEffect": false,
+        "isTypescript": false
+      },
+      {
+        "file": "resources/js/Components/dialog.jsx",
+        "type": "component",
+        "componentName": "dialog",
+        "props": [],
+        "imports": [
+          "@headlessui/react",
+          "clsx",
+          "./text"
+        ],
+        "hasState": false,
+        "hasEffect": false,
+        "isTypescript": false
+      },
+      {
+        "file": "resources/js/Components/description-list.jsx",
+        "type": "component",
+        "componentName": "description-list",
+        "props": [],
+        "imports": [
+          "clsx"
+        ],
+        "hasState": false,
+        "hasEffect": false,
+        "isTypescript": false
+      },
+      {
+        "file": "resources/js/Components/combobox.jsx",
+        "type": "component",
+        "componentName": "combobox",
+        "props": [],
+        "imports": [
+          "@headlessui/react",
+          "clsx",
+          "react"
+        ],
+        "hasState": true,
+        "hasEffect": false,
+        "isTypescript": false
+      },
+      {
+        "file": "resources/js/Components/checkbox.jsx",
+        "type": "component",
+        "componentName": "checkbox",
+        "props": [],
+        "imports": [
+          "@headlessui/react",
+          "clsx"
+        ],
+        "hasState": false,
+        "hasEffect": false,
+        "isTypescript": false
+      },
+      {
+        "file": "resources/js/Components/button.jsx",
+        "type": "component",
+        "componentName": "button",
+        "props": [],
+        "imports": [
+          "@headlessui/react",
+          "clsx",
+          "react",
+          "./link"
+        ],
+        "hasState": false,
+        "hasEffect": false,
+        "isTypescript": false
+      },
+      {
+        "file": "resources/js/Components/badge.jsx",
+        "type": "component",
+        "componentName": "badge",
+        "props": [],
+        "imports": [
+          "@headlessui/react",
+          "clsx",
+          "react",
+          "./button",
+          "./link"
+        ],
+        "hasState": false,
+        "hasEffect": false,
+        "isTypescript": false
+      },
+      {
+        "file": "resources/js/Components/avatar.jsx",
+        "type": "component",
+        "componentName": "avatar",
+        "props": [],
+        "imports": [
+          "@headlessui/react",
+          "clsx",
+          "react",
+          "./button",
+          "./link"
+        ],
+        "hasState": false,
+        "hasEffect": false,
+        "isTypescript": false
+      },
+      {
+        "file": "resources/js/Components/auth-layout.jsx",
+        "type": "component",
+        "componentName": "auth-layout",
+        "props": [],
+        "imports": [],
+        "hasState": false,
+        "hasEffect": false,
+        "isTypescript": false
+      },
+      {
+        "file": "resources/js/Components/alert.jsx",
+        "type": "component",
+        "componentName": "alert",
+        "props": [],
+        "imports": [
+          "@headlessui/react",
+          "clsx",
+          "./text"
+        ],
+        "hasState": false,
+        "hasEffect": false,
+        "isTypescript": false
+      },
+      {
+        "file": "resources/js/Components/registry/StatCard.tsx",
+        "type": "component",
+        "componentName": "StatCard",
+        "props": [
+          "title: string",
+          "value: string | number",
+          "change?: string",
+          "trend?: 'up' | 'down' | 'neutral'",
+          "icon?: ReactNode"
+        ],
+        "imports": [
+          "react"
+        ],
+        "hasState": false,
+        "hasEffect": false,
+        "isTypescript": true
+      }
+    ],
+    "layouts": [
+      {
+        "file": "resources/js/Layouts/SuperAdminLayout.jsx",
+        "type": "layout",
+        "componentName": "SuperAdminLayout",
+        "props": [],
+        "imports": [
+          "@inertiajs/react",
+          "@/catalyst/stacked-layout",
+          "@/catalyst/avatar",
+          "@/catalyst/dropdown",
+          "@/catalyst/navbar",
+          "@/catalyst/sidebar"
+        ],
+        "hasState": false,
+        "hasEffect": false,
+        "isTypescript": false
+      },
+      {
+        "file": "resources/js/Layouts/ShopLayout.jsx",
+        "type": "layout",
+        "componentName": "ShopLayout",
+        "props": [],
+        "imports": [
+          "react",
+          "@inertiajs/react",
+          "@/Components/sidebar-layout",
+          "@/Components/avatar",
+          "@/Components/badge",
+          "@/Components/dropdown",
+          "@/Components/navbar",
+          "@/Components/sidebar"
+        ],
+        "hasState": true,
+        "hasEffect": false,
+        "isTypescript": false
+      },
+      {
+        "file": "resources/js/Layouts/OrganizationLayout.jsx",
+        "type": "layout",
+        "componentName": "OrganizationLayout",
+        "props": [],
+        "imports": [
+          "@inertiajs/react",
+          "@/catalyst/stacked-layout",
+          "@/catalyst/avatar",
+          "@/catalyst/dropdown",
+          "@/catalyst/navbar",
+          "@/catalyst/sidebar"
+        ],
+        "hasState": false,
+        "hasEffect": false,
+        "isTypescript": false
+      },
+      {
+        "file": "resources/js/Layouts/AuthLayout.jsx",
+        "type": "layout",
+        "componentName": "AuthLayout",
+        "props": [],
+        "imports": [
+          "@/Components/auth-layout"
+        ],
+        "hasState": false,
+        "hasEffect": false,
+        "isTypescript": false
+      }
+    ],
+    "hooks": [],
+    "utils": [
+      {
+        "file": "resources/js/lib/validation/types.ts",
+        "type": "util",
+        "exports": [],
+        "hasDefault": false,
+        "imports": []
+      },
+      {
+        "file": "resources/js/lib/validation/helpers.ts",
+        "type": "util",
+        "exports": [
+          "parseOrToast",
+          "zodResolver",
+          "mapLaravelErrors",
+          "focusFirstError",
+          "getFieldErrorProps",
+          "getSubmitButtonProps",
+          "formatZodErrors",
+          "mergeErrors",
+          "hasErrors",
+          "clearFieldError",
+          "validateField",
+          "createDebouncedValidator"
+        ],
+        "hasDefault": false,
+        "imports": [
+          "zod",
+          "@hookform/resolvers/zod"
+        ]
+      },
+      {
+        "file": "resources/js/lib/validation/error-mapper.ts",
+        "type": "util",
+        "exports": [
+          "mapLaravelToInertiaErrors",
+          "flattenLaravelErrors",
+          "dotToBracket",
+          "bracketToDot",
+          "getFieldError",
+          "groupErrorsByPrefix",
+          "hasGroupErrors",
+          "fieldToLabel",
+          "createErrorSummary",
+          "extractValidationRule"
+        ],
+        "hasDefault": false,
+        "imports": []
+      },
+      {
+        "file": "resources/js/lib/component-registry/types.ts",
+        "type": "util",
+        "exports": [],
+        "hasDefault": false,
+        "imports": []
+      },
+      {
+        "file": "resources/js/lib/component-registry/index.ts",
+        "type": "util",
+        "exports": [
+          "getComponent",
+          "getTemplate",
+          "isComponentRegistered",
+          "isTemplateRegistered",
+          "validateComponentProps",
+          "validateTemplateSlot",
+          "getRules",
+          "isStrictMode",
+          "getAllComponentNames",
+          "getAllTemplateNames",
+          "getComponentImportPath",
+          "getTemplateImportPath",
+          "canUseComponentInSlot",
+          "getComponentDocs",
+          "getComponentsByCategory",
+          "getTemplatesByCategory"
+        ],
+        "hasDefault": true,
+        "imports": [
+          "@/../.claude/components/registry.json",
+          "./types"
+        ]
+      }
+    ],
+    "types": [
+      {
+        "file": "resources/js/types/pages.d.ts",
+        "types": [
+          {
+            "kind": "interface",
+            "name": "LoginPageProps"
+          },
+          {
+            "kind": "interface",
+            "name": "SuperAdminDashboardProps"
+          },
+          {
+            "kind": "interface",
+            "name": "SuperAdminOrganizationsIndexProps"
+          },
+          {
+            "kind": "interface",
+            "name": "SuperAdminOrganizationsCreateProps"
+          },
+          {
+            "kind": "interface",
+            "name": "SuperAdminUsersIndexProps"
+          },
+          {
+            "kind": "interface",
+            "name": "SuperAdminAnalyticsProps"
+          },
+          {
+            "kind": "interface",
+            "name": "SuperAdminSettingsProps"
+          },
+          {
+            "kind": "interface",
+            "name": "OrganizationDashboardProps"
+          },
+          {
+            "kind": "interface",
+            "name": "OrganizationShopsIndexProps"
+          },
+          {
+            "kind": "interface",
+            "name": "OrganizationShopsCreateProps"
+          },
+          {
+            "kind": "interface",
+            "name": "OrganizationUsersIndexProps"
+          },
+          {
+            "kind": "interface",
+            "name": "OrganizationSettingsProps"
+          },
+          {
+            "kind": "interface",
+            "name": "ShopDashboardProps"
+          },
+          {
+            "kind": "interface",
+            "name": "ShopProductsIndexProps"
+          },
+          {
+            "kind": "interface",
+            "name": "ShopProductsCreateProps"
+          },
+          {
+            "kind": "interface",
+            "name": "ShopOrdersIndexProps"
+          },
+          {
+            "kind": "interface",
+            "name": "ShopCustomersIndexProps"
+          },
+          {
+            "kind": "interface",
+            "name": "ShopAnalyticsProps"
+          },
+          {
+            "kind": "interface",
+            "name": "ShopSettingsProps"
+          },
+          {
+            "kind": "interface",
+            "name": "ProfileEditProps"
+          },
+          {
+            "kind": "interface",
+            "name": "SharedProps"
+          }
+        ],
+        "enums": []
+      },
+      {
+        "file": "resources/js/types/models.d.ts",
+        "types": [
+          {
+            "kind": "interface",
+            "name": "Organization"
+          },
+          {
+            "kind": "interface",
+            "name": "Shop"
+          },
+          {
+            "kind": "interface",
+            "name": "User"
+          },
+          {
+            "kind": "interface",
+            "name": "AuthUser"
+          },
+          {
+            "kind": "interface",
+            "name": "PaginationMeta"
+          },
+          {
+            "kind": "interface",
+            "name": "PaginationLinks"
+          },
+          {
+            "kind": "interface",
+            "name": "PaginatedResponse"
+          },
+          {
+            "kind": "interface",
+            "name": "Stats"
+          },
+          {
+            "kind": "interface",
+            "name": "Filters"
+          },
+          {
+            "kind": "interface",
+            "name": "FlashMessage"
+          },
+          {
+            "kind": "interface",
+            "name": "ValidationErrors"
+          }
+        ],
+        "enums": []
+      }
+    ],
+    "schemas": [
+      {
+        "file": "resources/js/schemas/user.ts",
+        "schemas": [
+          "profileUpdateSchema",
+          "passwordChangeSchema",
+          "userSettingsSchema",
+          "createUserSchema",
+          "updateUserSchema",
+          "inviteUserSchema",
+          "twoFactorSetupSchema",
+          "twoFactorVerifySchema"
+        ],
+        "hasZod": true
+      },
+      {
+        "file": "resources/js/schemas/shop.ts",
+        "schemas": [
+          "createShopSchema",
+          "updateShopSchema",
+          "shopSettingsSchema",
+          "shopProductSchema"
+        ],
+        "hasZod": true
+      },
+      {
+        "file": "resources/js/schemas/organization.ts",
+        "schemas": [
+          "createOrganizationSchema",
+          "updateOrganizationSchema",
+          "organizationSettingsSchema"
+        ],
+        "hasZod": true
+      },
+      {
+        "file": "resources/js/schemas/index.ts",
+        "schemas": [],
+        "hasZod": false
+      },
+      {
+        "file": "resources/js/schemas/common.ts",
+        "schemas": [
+          "uuidSchema",
+          "slugSchema",
+          "currencySchema",
+          "timezoneSchema",
+          "emailSchema",
+          "phoneSchema",
+          "urlSchema",
+          "domainSchema",
+          "paginationSchema",
+          "dateRangeSchema",
+          "fileUploadSchema",
+          "imageUploadSchema",
+          "addressSchema",
+          "moneySchema",
+          "percentageSchema"
+        ],
+        "hasZod": true
+      },
+      {
+        "file": "resources/js/schemas/auth.ts",
+        "schemas": [
+          "loginSchema",
+          "registerSchema",
+          "forgotPasswordSchema",
+          "resetPasswordSchema"
+        ],
+        "hasZod": true
+      }
+    ]
+  },
+  "tests": {
+    "unit": [
+      {
+        "file": "tests/Unit/ExampleTest.php",
+        "type": "unit",
+        "testCases": [
+          "test_that_true_is_true"
+        ],
+        "coverage": null
+      },
+      {
+        "file": "tests/Unit/Models/UserTest.php",
+        "type": "unit",
+        "testCases": [],
+        "coverage": null
+      },
+      {
+        "file": "tests/Unit/Models/ShopTest.php",
+        "type": "unit",
+        "testCases": [],
+        "coverage": null
+      },
+      {
+        "file": "tests/Unit/Models/OrganizationTest.php",
+        "type": "unit",
+        "testCases": [],
+        "coverage": null
+      }
+    ],
+    "feature": [
+      {
+        "file": "tests/Feature/ExampleTest.php",
+        "type": "feature",
+        "testCases": [
+          "test_the_application_returns_a_successful_response"
+        ],
+        "coverage": null
+      },
+      {
+        "file": "tests/Feature/Controllers/SuperAdminControllerTest.php",
+        "type": "feature",
+        "testCases": [],
+        "coverage": null
+      },
+      {
+        "file": "tests/Feature/Controllers/ShopControllerTest.php",
+        "type": "feature",
+        "testCases": [],
+        "coverage": null
+      },
+      {
+        "file": "tests/Feature/Controllers/OrganizationControllerTest.php",
+        "type": "feature",
+        "testCases": [],
+        "coverage": null
+      }
+    ],
+    "component": []
+  },
+  "database": {
+    "tables": [
+      {
+        "name": "roles",
+        "columns": [
+          {
+            "name": "id",
+            "type": "uuid"
+          },
+          {
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "name": "display_name",
+            "type": "string"
+          },
+          {
+            "name": "description",
+            "type": "string"
+          },
+          {
+            "name": "name",
+            "type": "index"
+          }
+        ],
+        "file": "database/migrations/2025_08_12_154716_create_permissions_tables.php"
+      },
+      {
+        "name": "permissions",
+        "columns": [
+          {
+            "name": "id",
+            "type": "uuid"
+          },
+          {
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "name": "resource",
+            "type": "string"
+          },
+          {
+            "name": "action",
+            "type": "string"
+          },
+          {
+            "name": "display_name",
+            "type": "string"
+          },
+          {
+            "name": "description",
+            "type": "string"
+          },
+          {
+            "name": "name",
+            "type": "index"
+          }
+        ],
+        "file": "database/migrations/2025_08_12_154716_create_permissions_tables.php"
+      },
+      {
+        "name": "role_permissions",
+        "columns": [
+          {
+            "name": "id",
+            "type": "uuid"
+          },
+          {
+            "name": "role_id",
+            "type": "foreignUuid"
+          },
+          {
+            "name": "permission_id",
+            "type": "foreignUuid"
+          }
+        ],
+        "file": "database/migrations/2025_08_12_154716_create_permissions_tables.php"
+      },
+      {
+        "name": "user_roles",
+        "columns": [
+          {
+            "name": "id",
+            "type": "uuid"
+          },
+          {
+            "name": "user_id",
+            "type": "foreignUuid"
+          },
+          {
+            "name": "role_id",
+            "type": "foreignUuid"
+          }
+        ],
+        "file": "database/migrations/2025_08_12_154716_create_permissions_tables.php"
+      },
+      {
+        "name": "user_permissions",
+        "columns": [
+          {
+            "name": "id",
+            "type": "uuid"
+          },
+          {
+            "name": "user_id",
+            "type": "foreignUuid"
+          },
+          {
+            "name": "permission_id",
+            "type": "foreignUuid"
+          },
+          {
+            "name": "granted",
+            "type": "boolean"
+          }
+        ],
+        "file": "database/migrations/2025_08_12_154716_create_permissions_tables.php"
+      },
+      {
+        "name": "product_categories",
+        "columns": [
+          {
+            "name": "id",
+            "type": "uuid"
+          },
+          {
+            "name": "product_id",
+            "type": "uuid"
+          },
+          {
+            "name": "category_id",
+            "type": "uuid"
+          },
+          {
+            "name": "is_primary",
+            "type": "boolean"
+          },
+          {
+            "name": "sort_order",
+            "type": "integer"
+          },
+          {
+            "name": "auto_assigned",
+            "type": "boolean"
+          },
+          {
+            "name": "import_source",
+            "type": "string"
+          },
+          {
+            "name": "import_confidence",
+            "type": "decimal"
+          },
+          {
+            "name": "product_id",
+            "type": "foreign"
+          },
+          {
+            "name": "category_id",
+            "type": "foreign"
+          }
+        ],
+        "file": "database/migrations/2025_08_12_000007_create_product_categories_table.php"
+      },
+      {
+        "name": "product_designs",
+        "columns": [
+          {
+            "name": "id",
+            "type": "uuid"
+          },
+          {
+            "name": "product_id",
+            "type": "uuid"
+          },
+          {
+            "name": "design_id",
+            "type": "uuid"
+          },
+          {
+            "name": "commission_percentage",
+            "type": "decimal"
+          },
+          {
+            "name": "flat_fee",
+            "type": "decimal"
+          },
+          {
+            "name": "commission_type",
+            "type": "enum"
+          },
+          {
+            "name": "is_primary",
+            "type": "boolean"
+          },
+          {
+            "name": "position",
+            "type": "integer"
+          },
+          {
+            "name": "placement",
+            "type": "enum"
+          },
+          {
+            "name": "customization_options",
+            "type": "json"
+          },
+          {
+            "name": "metadata",
+            "type": "json"
+          },
+          {
+            "name": "associated_at",
+            "type": "timestamp"
+          },
+          {
+            "name": "associated_by",
+            "type": "uuid"
+          },
+          {
+            "name": "product_id",
+            "type": "foreign"
+          },
+          {
+            "name": "design_id",
+            "type": "foreign"
+          },
+          {
+            "name": "associated_by",
+            "type": "foreign"
+          },
+          {
+            "name": "placement",
+            "type": "index"
+          }
+        ],
+        "file": "database/migrations/2025_08_12_000005_create_product_designs_table.php"
+      },
+      {
+        "name": "order_items",
+        "columns": [
+          {
+            "name": "id",
+            "type": "uuid"
+          },
+          {
+            "name": "order_id",
+            "type": "uuid"
+          },
+          {
+            "name": "product_id",
+            "type": "uuid"
+          },
+          {
+            "name": "design_id",
+            "type": "uuid"
+          },
+          {
+            "name": "product_name",
+            "type": "string"
+          },
+          {
+            "name": "product_sku",
+            "type": "string"
+          },
+          {
+            "name": "product_snapshot",
+            "type": "json"
+          },
+          {
+            "name": "quantity",
+            "type": "integer"
+          },
+          {
+            "name": "price",
+            "type": "decimal"
+          },
+          {
+            "name": "discount_amount",
+            "type": "decimal"
+          },
+          {
+            "name": "tax_amount",
+            "type": "decimal"
+          },
+          {
+            "name": "line_total",
+            "type": "decimal"
+          },
+          {
+            "name": "commission_rate",
+            "type": "decimal"
+          },
+          {
+            "name": "commission_amount",
+            "type": "decimal"
+          },
+          {
+            "name": "commission_status",
+            "type": "enum"
+          },
+          {
+            "name": "customization",
+            "type": "json"
+          },
+          {
+            "name": "metadata",
+            "type": "json"
+          },
+          {
+            "name": "fulfillment_status",
+            "type": "enum"
+          },
+          {
+            "name": "fulfilled_at",
+            "type": "timestamp"
+          },
+          {
+            "name": "order_id",
+            "type": "foreign"
+          },
+          {
+            "name": "product_id",
+            "type": "foreign"
+          },
+          {
+            "name": "design_id",
+            "type": "foreign"
+          },
+          {
+            "name": "commission_status",
+            "type": "index"
+          }
+        ],
+        "file": "database/migrations/2025_08_12_000004_create_order_items_table.php"
+      },
+      {
+        "name": "designs",
+        "columns": [
+          {
+            "name": "id",
+            "type": "uuid"
+          },
+          {
+            "name": "organization_id",
+            "type": "uuid"
+          },
+          {
+            "name": "designer_id",
+            "type": "uuid"
+          },
+          {
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "name": "description",
+            "type": "text"
+          },
+          {
+            "name": "file_path",
+            "type": "string"
+          },
+          {
+            "name": "file_type",
+            "type": "enum"
+          },
+          {
+            "name": "file_size",
+            "type": "integer"
+          },
+          {
+            "name": "mime_type",
+            "type": "string"
+          },
+          {
+            "name": "thumbnail_path",
+            "type": "string"
+          },
+          {
+            "name": "dimensions",
+            "type": "json"
+          },
+          {
+            "name": "colors",
+            "type": "json"
+          },
+          {
+            "name": "commission_percentage",
+            "type": "decimal"
+          },
+          {
+            "name": "flat_fee",
+            "type": "decimal"
+          },
+          {
+            "name": "commission_type",
+            "type": "enum"
+          },
+          {
+            "name": "status",
+            "type": "enum"
+          },
+          {
+            "name": "license_type",
+            "type": "enum"
+          },
+          {
+            "name": "usage_count",
+            "type": "integer"
+          },
+          {
+            "name": "total_earnings",
+            "type": "decimal"
+          },
+          {
+            "name": "pending_earnings",
+            "type": "decimal"
+          },
+          {
+            "name": "paid_earnings",
+            "type": "decimal"
+          },
+          {
+            "name": "tags",
+            "type": "json"
+          },
+          {
+            "name": "metadata",
+            "type": "json"
+          },
+          {
+            "name": "settings",
+            "type": "json"
+          },
+          {
+            "name": "approved_at",
+            "type": "timestamp"
+          },
+          {
+            "name": "approved_by",
+            "type": "uuid"
+          },
+          {
+            "name": "rejection_reason",
+            "type": "text"
+          },
+          {
+            "name": "archived_at",
+            "type": "timestamp"
+          },
+          {
+            "name": "archived_by",
+            "type": "uuid"
+          },
+          {
+            "name": "organization_id",
+            "type": "foreign"
+          },
+          {
+            "name": "designer_id",
+            "type": "foreign"
+          },
+          {
+            "name": "approved_by",
+            "type": "foreign"
+          },
+          {
+            "name": "archived_by",
+            "type": "foreign"
+          },
+          {
+            "name": "commission_type",
+            "type": "index"
+          },
+          {
+            "name": "license_type",
+            "type": "index"
+          }
+        ],
+        "file": "database/migrations/2025_08_12_000003_create_designs_table.php"
+      },
+      {
+        "name": "orders",
+        "columns": [
+          {
+            "name": "id",
+            "type": "uuid"
+          },
+          {
+            "name": "organization_id",
+            "type": "uuid"
+          },
+          {
+            "name": "shop_id",
+            "type": "uuid"
+          },
+          {
+            "name": "customer_id",
+            "type": "uuid"
+          },
+          {
+            "name": "order_number",
+            "type": "string"
+          },
+          {
+            "name": "status",
+            "type": "enum"
+          },
+          {
+            "name": "payment_status",
+            "type": "enum"
+          },
+          {
+            "name": "fulfillment_status",
+            "type": "enum"
+          },
+          {
+            "name": "subtotal",
+            "type": "decimal"
+          },
+          {
+            "name": "tax_amount",
+            "type": "decimal"
+          },
+          {
+            "name": "shipping_amount",
+            "type": "decimal"
+          },
+          {
+            "name": "discount_amount",
+            "type": "decimal"
+          },
+          {
+            "name": "total_amount",
+            "type": "decimal"
+          },
+          {
+            "name": "commission_amount",
+            "type": "decimal"
+          },
+          {
+            "name": "currency",
+            "type": "string"
+          },
+          {
+            "name": "exchange_rate",
+            "type": "decimal"
+          },
+          {
+            "name": "billing_address",
+            "type": "json"
+          },
+          {
+            "name": "shipping_address",
+            "type": "json"
+          },
+          {
+            "name": "shipping_method",
+            "type": "string"
+          },
+          {
+            "name": "tracking_number",
+            "type": "string"
+          },
+          {
+            "name": "payment_method",
+            "type": "string"
+          },
+          {
+            "name": "transaction_id",
+            "type": "string"
+          },
+          {
+            "name": "payment_details",
+            "type": "json"
+          },
+          {
+            "name": "customer_notes",
+            "type": "text"
+          },
+          {
+            "name": "admin_notes",
+            "type": "text"
+          },
+          {
+            "name": "metadata",
+            "type": "json"
+          },
+          {
+            "name": "reviewed_at",
+            "type": "timestamp"
+          },
+          {
+            "name": "reviewed_by",
+            "type": "uuid"
+          },
+          {
+            "name": "shipped_at",
+            "type": "timestamp"
+          },
+          {
+            "name": "delivered_at",
+            "type": "timestamp"
+          },
+          {
+            "name": "cancelled_at",
+            "type": "timestamp"
+          },
+          {
+            "name": "organization_id",
+            "type": "foreign"
+          },
+          {
+            "name": "shop_id",
+            "type": "foreign"
+          },
+          {
+            "name": "customer_id",
+            "type": "foreign"
+          },
+          {
+            "name": "reviewed_by",
+            "type": "foreign"
+          },
+          {
+            "name": "payment_status",
+            "type": "index"
+          },
+          {
+            "name": "fulfillment_status",
+            "type": "index"
+          },
+          {
+            "name": "created_at",
+            "type": "index"
+          }
+        ],
+        "file": "database/migrations/2025_08_12_000002_create_orders_table.php"
+      },
+      {
+        "name": "customers",
+        "columns": [
+          {
+            "name": "id",
+            "type": "uuid"
+          },
+          {
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "name": "email",
+            "type": "string"
+          },
+          {
+            "name": "phone",
+            "type": "string"
+          },
+          {
+            "name": "organization_id",
+            "type": "uuid"
+          },
+          {
+            "name": "shop_id",
+            "type": "uuid"
+          },
+          {
+            "name": "address",
+            "type": "text"
+          },
+          {
+            "name": "notes",
+            "type": "text"
+          },
+          {
+            "name": "organization_id",
+            "type": "foreign"
+          },
+          {
+            "name": "shop_id",
+            "type": "foreign"
+          }
+        ],
+        "file": "database/migrations/2025_08_12_000001_create_customers_table.php"
+      },
+      {
+        "name": "products",
+        "columns": [
+          {
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "name": "sku",
+            "type": "string"
+          },
+          {
+            "name": "description",
+            "type": "text"
+          },
+          {
+            "name": "short_description",
+            "type": "text"
+          },
+          {
+            "name": "price",
+            "type": "decimal"
+          },
+          {
+            "name": "compare_price",
+            "type": "decimal"
+          },
+          {
+            "name": "cost",
+            "type": "decimal"
+          },
+          {
+            "name": "quantity",
+            "type": "integer"
+          },
+          {
+            "name": "reserved_quantity",
+            "type": "integer"
+          },
+          {
+            "name": "track_inventory",
+            "type": "boolean"
+          },
+          {
+            "name": "allow_backorders",
+            "type": "boolean"
+          },
+          {
+            "name": "featured_image",
+            "type": "string"
+          },
+          {
+            "name": "meta_title",
+            "type": "string"
+          },
+          {
+            "name": "meta_description",
+            "type": "text"
+          },
+          {
+            "name": "meta_keywords",
+            "type": "json"
+          },
+          {
+            "name": "is_featured",
+            "type": "boolean"
+          },
+          {
+            "name": "is_digital",
+            "type": "boolean"
+          },
+          {
+            "name": "published_at",
+            "type": "datetime"
+          },
+          {
+            "name": "views_count",
+            "type": "integer"
+          },
+          {
+            "name": "sales_count",
+            "type": "integer"
+          },
+          {
+            "name": "rating_average",
+            "type": "decimal"
+          },
+          {
+            "name": "rating_count",
+            "type": "integer"
+          }
+        ],
+        "file": "database/migrations/2025_08_11_000002_create_products_table.php"
+      },
+      {
+        "name": "categories",
+        "columns": [
+          {
+            "name": "parent_id",
+            "type": "uuid"
+          },
+          {
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "name": "description",
+            "type": "text"
+          },
+          {
+            "name": "position",
+            "type": "integer"
+          },
+          {
+            "name": "depth",
+            "type": "integer"
+          },
+          {
+            "name": "path",
+            "type": "string"
+          },
+          {
+            "name": "image",
+            "type": "string"
+          },
+          {
+            "name": "banner",
+            "type": "string"
+          },
+          {
+            "name": "icon",
+            "type": "string"
+          },
+          {
+            "name": "meta_title",
+            "type": "string"
+          },
+          {
+            "name": "meta_description",
+            "type": "text"
+          },
+          {
+            "name": "is_featured",
+            "type": "boolean"
+          },
+          {
+            "name": "products_count",
+            "type": "integer"
+          },
+          {
+            "name": "views_count",
+            "type": "integer"
+          }
+        ],
+        "file": "database/migrations/2025_08_11_000001_create_categories_table.php"
+      },
+      {
+        "name": "shop_users",
+        "columns": [
+          {
+            "name": "id",
+            "type": "uuid"
+          },
+          {
+            "name": "user_id",
+            "type": "uuid"
+          },
+          {
+            "name": "shop_id",
+            "type": "uuid"
+          },
+          {
+            "name": "role",
+            "type": "string"
+          },
+          {
+            "name": "permissions",
+            "type": "json"
+          },
+          {
+            "name": "user_id",
+            "type": "foreign"
+          },
+          {
+            "name": "shop_id",
+            "type": "foreign"
+          }
+        ],
+        "file": "database/migrations/2025_08_10_162244_create_shop_users_table.php"
+      },
+      {
+        "name": "organization_users",
+        "columns": [
+          {
+            "name": "id",
+            "type": "uuid"
+          },
+          {
+            "name": "user_id",
+            "type": "uuid"
+          },
+          {
+            "name": "organization_id",
+            "type": "uuid"
+          },
+          {
+            "name": "role",
+            "type": "string"
+          },
+          {
+            "name": "permissions",
+            "type": "json"
+          },
+          {
+            "name": "user_id",
+            "type": "foreign"
+          },
+          {
+            "name": "organization_id",
+            "type": "foreign"
+          }
+        ],
+        "file": "database/migrations/2025_08_10_162239_create_organization_users_table.php"
+      },
+      {
+        "name": "shops",
+        "columns": [
+          {
+            "name": "id",
+            "type": "uuid"
+          },
+          {
+            "name": "organization_id",
+            "type": "uuid"
+          },
+          {
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "name": "slug",
+            "type": "string"
+          },
+          {
+            "name": "type",
+            "type": "enum"
+          },
+          {
+            "name": "settings",
+            "type": "json"
+          },
+          {
+            "name": "logo",
+            "type": "string"
+          },
+          {
+            "name": "description",
+            "type": "text"
+          },
+          {
+            "name": "currency",
+            "type": "string"
+          },
+          {
+            "name": "timezone",
+            "type": "string"
+          },
+          {
+            "name": "is_active",
+            "type": "boolean"
+          },
+          {
+            "name": "organization_id",
+            "type": "foreign"
+          }
+        ],
+        "file": "database/migrations/2025_08_10_162228_create_shops_table.php"
+      },
+      {
+        "name": "organizations",
+        "columns": [
+          {
+            "name": "id",
+            "type": "uuid"
+          },
+          {
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "name": "slug",
+            "type": "string"
+          },
+          {
+            "name": "domain",
+            "type": "string"
+          },
+          {
+            "name": "settings",
+            "type": "json"
+          },
+          {
+            "name": "logo",
+            "type": "string"
+          },
+          {
+            "name": "description",
+            "type": "text"
+          },
+          {
+            "name": "is_active",
+            "type": "boolean"
+          }
+        ],
+        "file": "database/migrations/2025_08_10_162222_create_organizations_table.php"
+      },
+      {
+        "name": "jobs",
+        "columns": [
+          {
+            "name": "queue",
+            "type": "string"
+          },
+          {
+            "name": "payload",
+            "type": "longText"
+          },
+          {
+            "name": "attempts",
+            "type": "unsignedTinyInteger"
+          },
+          {
+            "name": "reserved_at",
+            "type": "unsignedInteger"
+          },
+          {
+            "name": "available_at",
+            "type": "unsignedInteger"
+          },
+          {
+            "name": "created_at",
+            "type": "unsignedInteger"
+          }
+        ],
+        "file": "database/migrations/0001_01_01_000002_create_jobs_table.php"
+      },
+      {
+        "name": "job_batches",
+        "columns": [
+          {
+            "name": "id",
+            "type": "string"
+          },
+          {
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "name": "total_jobs",
+            "type": "integer"
+          },
+          {
+            "name": "pending_jobs",
+            "type": "integer"
+          },
+          {
+            "name": "failed_jobs",
+            "type": "integer"
+          },
+          {
+            "name": "failed_job_ids",
+            "type": "longText"
+          },
+          {
+            "name": "options",
+            "type": "mediumText"
+          },
+          {
+            "name": "cancelled_at",
+            "type": "integer"
+          },
+          {
+            "name": "created_at",
+            "type": "integer"
+          },
+          {
+            "name": "finished_at",
+            "type": "integer"
+          }
+        ],
+        "file": "database/migrations/0001_01_01_000002_create_jobs_table.php"
+      },
+      {
+        "name": "failed_jobs",
+        "columns": [
+          {
+            "name": "uuid",
+            "type": "string"
+          },
+          {
+            "name": "connection",
+            "type": "text"
+          },
+          {
+            "name": "queue",
+            "type": "text"
+          },
+          {
+            "name": "payload",
+            "type": "longText"
+          },
+          {
+            "name": "exception",
+            "type": "longText"
+          },
+          {
+            "name": "failed_at",
+            "type": "timestamp"
+          }
+        ],
+        "file": "database/migrations/0001_01_01_000002_create_jobs_table.php"
+      },
+      {
+        "name": "cache",
+        "columns": [
+          {
+            "name": "key",
+            "type": "string"
+          },
+          {
+            "name": "value",
+            "type": "mediumText"
+          },
+          {
+            "name": "expiration",
+            "type": "integer"
+          }
+        ],
+        "file": "database/migrations/0001_01_01_000001_create_cache_table.php"
+      },
+      {
+        "name": "cache_locks",
+        "columns": [
+          {
+            "name": "key",
+            "type": "string"
+          },
+          {
+            "name": "owner",
+            "type": "string"
+          },
+          {
+            "name": "expiration",
+            "type": "integer"
+          }
+        ],
+        "file": "database/migrations/0001_01_01_000001_create_cache_table.php"
+      },
+      {
+        "name": "users",
+        "columns": [
+          {
+            "name": "id",
+            "type": "uuid"
+          },
+          {
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "name": "email",
+            "type": "string"
+          },
+          {
+            "name": "email_verified_at",
+            "type": "timestamp"
+          },
+          {
+            "name": "password",
+            "type": "string"
+          }
+        ],
+        "file": "database/migrations/0001_01_01_000000_create_users_table.php"
+      },
+      {
+        "name": "password_reset_tokens",
+        "columns": [
+          {
+            "name": "email",
+            "type": "string"
+          },
+          {
+            "name": "token",
+            "type": "string"
+          },
+          {
+            "name": "created_at",
+            "type": "timestamp"
+          }
+        ],
+        "file": "database/migrations/0001_01_01_000000_create_users_table.php"
+      },
+      {
+        "name": "sessions",
+        "columns": [
+          {
+            "name": "id",
+            "type": "string"
+          },
+          {
+            "name": "user_id",
+            "type": "foreignUuid"
+          },
+          {
+            "name": "ip_address",
+            "type": "string"
+          },
+          {
+            "name": "user_agent",
+            "type": "text"
+          },
+          {
+            "name": "payload",
+            "type": "longText"
+          },
+          {
+            "name": "last_activity",
+            "type": "integer"
+          }
+        ],
+        "file": "database/migrations/0001_01_01_000000_create_users_table.php"
+      }
+    ],
+    "indexes": [
+      {
+        "table": "roles",
+        "column": "name",
+        "type": "unique"
+      },
+      {
+        "table": "permissions",
+        "column": "name",
+        "type": "unique"
+      },
+      {
+        "table": "product_designs",
+        "column": "placement",
+        "type": "unique"
+      },
+      {
+        "table": "order_items",
+        "column": "commission_status",
+        "type": "index"
+      },
+      {
+        "table": "designs",
+        "column": "commission_type",
+        "type": "index"
+      },
+      {
+        "table": "designs",
+        "column": "license_type",
+        "type": "index"
+      },
+      {
+        "table": "orders",
+        "column": "payment_status",
+        "type": "unique"
+      },
+      {
+        "table": "orders",
+        "column": "fulfillment_status",
+        "type": "unique"
+      },
+      {
+        "table": "orders",
+        "column": "created_at",
+        "type": "unique"
+      }
+    ],
+    "relations": [
+      {
+        "from_table": "product_categories",
+        "from_column": "product_id",
+        "to_table": "products",
+        "to_column": "id"
+      },
+      {
+        "from_table": "product_categories",
+        "from_column": "category_id",
+        "to_table": "categories",
+        "to_column": "id"
+      },
+      {
+        "from_table": "product_designs",
+        "from_column": "product_id",
+        "to_table": "products",
+        "to_column": "id"
+      },
+      {
+        "from_table": "product_designs",
+        "from_column": "design_id",
+        "to_table": "designs",
+        "to_column": "id"
+      },
+      {
+        "from_table": "product_designs",
+        "from_column": "associated_by",
+        "to_table": "users",
+        "to_column": "id"
+      },
+      {
+        "from_table": "order_items",
+        "from_column": "order_id",
+        "to_table": "orders",
+        "to_column": "id"
+      },
+      {
+        "from_table": "order_items",
+        "from_column": "product_id",
+        "to_table": "products",
+        "to_column": "id"
+      },
+      {
+        "from_table": "order_items",
+        "from_column": "design_id",
+        "to_table": "designs",
+        "to_column": "id"
+      },
+      {
+        "from_table": "designs",
+        "from_column": "organization_id",
+        "to_table": "organizations",
+        "to_column": "id"
+      },
+      {
+        "from_table": "designs",
+        "from_column": "designer_id",
+        "to_table": "users",
+        "to_column": "id"
+      },
+      {
+        "from_table": "designs",
+        "from_column": "approved_by",
+        "to_table": "users",
+        "to_column": "id"
+      },
+      {
+        "from_table": "designs",
+        "from_column": "archived_by",
+        "to_table": "users",
+        "to_column": "id"
+      },
+      {
+        "from_table": "orders",
+        "from_column": "organization_id",
+        "to_table": "organizations",
+        "to_column": "id"
+      },
+      {
+        "from_table": "orders",
+        "from_column": "shop_id",
+        "to_table": "shops",
+        "to_column": "id"
+      },
+      {
+        "from_table": "orders",
+        "from_column": "customer_id",
+        "to_table": "customers",
+        "to_column": "id"
+      },
+      {
+        "from_table": "orders",
+        "from_column": "reviewed_by",
+        "to_table": "users",
+        "to_column": "id"
+      },
+      {
+        "from_table": "customers",
+        "from_column": "organization_id",
+        "to_table": "organizations",
+        "to_column": "id"
+      },
+      {
+        "from_table": "customers",
+        "from_column": "shop_id",
+        "to_table": "shops",
+        "to_column": "id"
+      },
+      {
+        "from_table": "shop_users",
+        "from_column": "user_id",
+        "to_table": "users",
+        "to_column": "id"
+      },
+      {
+        "from_table": "shop_users",
+        "from_column": "shop_id",
+        "to_table": "shops",
+        "to_column": "id"
+      },
+      {
+        "from_table": "organization_users",
+        "from_column": "user_id",
+        "to_table": "users",
+        "to_column": "id"
+      },
+      {
+        "from_table": "organization_users",
+        "from_column": "organization_id",
+        "to_table": "organizations",
+        "to_column": "id"
+      },
+      {
+        "from_table": "shops",
+        "from_column": "organization_id",
+        "to_table": "organizations",
+        "to_column": "id"
+      }
+    ]
+  }
+}

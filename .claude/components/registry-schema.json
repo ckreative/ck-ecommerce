@@ -1,0 +1,227 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Component Registry Schema",
+  "type": "object",
+  "required": ["version", "strictMode", "components", "templates", "rules"],
+  "properties": {
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "strictMode": {
+      "type": "boolean",
+      "description": "Enforce strict component usage rules"
+    },
+    "lastUpdated": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "components": {
+      "type": "object",
+      "patternProperties": {
+        "^[A-Z][a-zA-Z0-9]*$": {
+          "type": "object",
+          "required": ["id", "category", "source", "path", "exports", "props"],
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*$"
+            },
+            "category": {
+              "type": "string",
+              "enum": ["ui", "form", "data", "layout", "typography", "navigation", "feedback"]
+            },
+            "source": {
+              "type": "string",
+              "enum": ["catalyst", "tailwind-plus", "custom", "headless-ui", "heroicons"]
+            },
+            "adaptedFrom": {
+              "type": "string",
+              "format": "uri"
+            },
+            "path": {
+              "type": "string",
+              "pattern": "^resources/js/components/registry/[A-Za-z0-9/]+\\.tsx$"
+            },
+            "exports": {
+              "type": "object",
+              "required": ["default", "named"],
+              "properties": {
+                "default": {
+                  "type": "boolean"
+                },
+                "named": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "props": {
+              "type": "object",
+              "patternProperties": {
+                "^[a-zA-Z][a-zA-Z0-9]*$": {
+                  "type": "object",
+                  "required": ["type"],
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "enum": ["string", "number", "boolean", "function", "ReactNode", "enum", "array", "object", "string|number"]
+                    },
+                    "values": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "default": {},
+                    "required": {
+                      "type": "boolean"
+                    },
+                    "description": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            },
+            "catalystMapping": {
+              "type": "object",
+              "properties": {
+                "component": {
+                  "type": "string"
+                },
+                "styles": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "cssVariables": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^--[a-z][a-z0-9-]*$"
+                  }
+                }
+              }
+            },
+            "dependencies": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "tests": {
+              "type": "object",
+              "properties": {
+                "eslint": {
+                  "type": "string"
+                },
+                "unit": {
+                  "type": "string"
+                },
+                "accessibility": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "templates": {
+      "type": "object",
+      "patternProperties": {
+        "^[A-Z][a-zA-Z0-9]*Template$": {
+          "type": "object",
+          "required": ["id", "path", "category", "slots", "props"],
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*-template$"
+            },
+            "path": {
+              "type": "string",
+              "pattern": "^resources/js/templates/[A-Za-z0-9/]+\\.tsx$"
+            },
+            "category": {
+              "type": "string",
+              "enum": ["layout", "page", "section"]
+            },
+            "slots": {
+              "type": "object",
+              "patternProperties": {
+                "^[a-z][a-zA-Z0-9]*$": {
+                  "type": "object",
+                  "required": ["required", "allowedComponents"],
+                  "properties": {
+                    "required": {
+                      "type": "boolean"
+                    },
+                    "allowedComponents": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "props": {
+              "type": "object",
+              "patternProperties": {
+                "^[a-z][a-zA-Z0-9]*$": {
+                  "type": "object",
+                  "required": ["type", "required"],
+                  "properties": {
+                    "type": {
+                      "type": "string"
+                    },
+                    "required": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "rules": {
+      "type": "object",
+      "required": ["noInlineStyles", "noDirectTailwind", "onlyRegistryComponents", "requireTemplates"],
+      "properties": {
+        "noInlineStyles": {
+          "type": "boolean"
+        },
+        "noDirectTailwind": {
+          "type": "boolean"
+        },
+        "onlyRegistryComponents": {
+          "type": "boolean"
+        },
+        "requireTemplates": {
+          "type": "boolean"
+        },
+        "validateProps": {
+          "type": "boolean"
+        },
+        "enforceCategories": {
+          "type": "boolean"
+        }
+      }
+    },
+    "categories": {
+      "type": "object",
+      "patternProperties": {
+        "^[a-z]+$": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

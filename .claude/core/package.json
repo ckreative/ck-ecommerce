@@ -1,0 +1,27 @@
+{
+  "name": "@claude/parallel-orchestrator",
+  "version": "2.0.0",
+  "description": "True parallel execution framework for sub-agents - achieving < 5 minute CRUD",
+  "main": "orchestra-command.js",
+  "scripts": {
+    "orchestra": "node orchestra-command.js",
+    "benchmark": "node benchmark.js",
+    "test": "node test-integration.js"
+  },
+  "dependencies": {
+    "chalk": "^4.1.2",
+    "playwright": "^1.40.0"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "keywords": [
+    "parallel",
+    "orchestration",
+    "agents",
+    "crud",
+    "performance"
+  ],
+  "author": "Claude Code",
+  "license": "MIT"
+}

@@ -1,0 +1,123 @@
+{
+  "id": "plan-1755021107049",
+  "timestamp": "2025-08-12T17:51:47.049Z",
+  "analysis": {
+    "timestamp": "2025-08-12T17:51:47.046Z",
+    "originalRequest": "Fix the product listing page and shop dashboard. Need to see a list of products and a product listing page with proper UI",
+    "context": {
+      "autoApprove": false
+    },
+    "classification": "bugfix",
+    "intent": "fix_issue",
+    "scope": "targeted",
+    "risks": [],
+    "dependencies": [
+      "Assets must be rebuilt"
+    ],
+    "estimatedTime": "10-30 minutes",
+    "requiredAgents": [
+      "debugger",
+      "feature-fsa"
+    ],
+    "affectedDomains": [
+      "shop",
+      "product"
+    ]
+  },
+  "phases": [
+    {
+      "phase": 1,
+      "name": "Bug Investigation",
+      "tasks": [
+        {
+          "name": "Locate affected files",
+          "command": "node .claude/loaders/inventory.js",
+          "agent": "inventory-loader",
+          "critical": true
+        },
+        {
+          "name": "Check error logs",
+          "command": "docker compose logs app --tail=100",
+          "agent": "system",
+          "critical": false
+        },
+        {
+          "name": "Run existing tests",
+          "command": "php artisan test",
+          "agent": "system",
+          "critical": false
+        }
+      ]
+    },
+    {
+      "phase": 2,
+      "name": "Fix Implementation",
+      "tasks": [
+        {
+          "name": "Apply fix",
+          "command": "manual-fix-required",
+          "agent": "developer",
+          "critical": true
+        },
+        {
+          "name": "Add regression test",
+          "command": "manual-test-required",
+          "agent": "developer",
+          "critical": true
+        }
+      ]
+    },
+    {
+      "phase": 3,
+      "name": "Validation",
+      "tasks": [
+        {
+          "name": "Run all tests",
+          "command": "php artisan test && npm test",
+          "agent": "system",
+          "critical": true
+        },
+        {
+          "name": "Validate guardrails",
+          "command": "node .claude/guardrails/validator.js",
+          "agent": "validator",
+          "critical": true
+        }
+      ]
+    }
+  ],
+  "guardrails": [
+    {
+      "name": "Code Quality",
+      "check": "npm run lint && ./vendor/bin/phpstan analyse",
+      "required": true,
+      "phase": "post-implementation"
+    },
+    {
+      "name": "Test Coverage",
+      "check": "php artisan test --coverage --min=70",
+      "required": true,
+      "phase": "post-implementation"
+    }
+  ],
+  "rollback": {
+    "strategy": "automatic",
+    "triggers": [
+      "test_failure",
+      "guardrail_failure",
+      "critical_error"
+    ],
+    "actions": [
+      {
+        "name": "Restore git state",
+        "command": "git stash"
+      }
+    ]
+  },
+  "approval": {
+    "required": true,
+    "approved": false,
+    "approvedBy": null,
+    "approvedAt": null
+  }
+}

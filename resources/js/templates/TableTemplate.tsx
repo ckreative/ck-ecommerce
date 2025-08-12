@@ -6,6 +6,7 @@ import { Heading } from '@/catalyst/heading'
 import { Button } from '@/catalyst/button'
 import { Table, TableHead, TableBody, TableRow, TableHeader, TableCell } from '@/catalyst/table'
 import { Divider } from '@/catalyst/divider'
+import { Text } from '@/catalyst/text'
 
 /**
  * Table template for consistent data tables
@@ -14,6 +15,19 @@ import { Divider } from '@/catalyst/divider'
 export const TableTemplate = createTemplate<TableTemplateProps>(
   'table-template',
   ({ title, description, data, columns, actions, filters, pagination }) => {
+    const mapVariantToButtonProps = (variant?: string) => {
+      switch (variant) {
+        case 'outline':
+          return { outline: true } as const
+        case 'ghost':
+          return { plain: true } as const
+        case 'secondary':
+          return { color: 'zinc' } as const
+        case 'primary':
+        default:
+          return { color: 'indigo' } as const
+      }
+    }
     return (
       <div data-template="table">
         <div data-slot="header">
@@ -21,7 +35,7 @@ export const TableTemplate = createTemplate<TableTemplateProps>(
             <div>
               <Heading className="">{title}</Heading>
               {description && (
-                <p data-text="description">{description}</p>
+                <Text>{description}</Text>
               )}
             </div>
             {actions && (
@@ -29,7 +43,8 @@ export const TableTemplate = createTemplate<TableTemplateProps>(
                 {actions.map((action, index) => (
                   <Button
                     key={index}
-                    variant={action.variant || 'primary'}
+                    {...mapVariantToButtonProps(action.variant)}
+                    href={action.href}
                     onClick={action.onClick}
                     disabled={action.disabled}
                   >
@@ -108,22 +123,22 @@ export const TableTemplate = createTemplate<TableTemplateProps>(
             <Divider className="" />
             <div data-slot="pagination">
               <div data-component="pagination">
-                <p data-text="pagination-info">
+                <Text>
                   Showing {pagination.from} to {pagination.to} of {pagination.total} results
-                </p>
+                </Text>
                 <div data-component="pagination-controls">
                   <Button
-                    variant="outline"
+                    outline
                     onClick={() => pagination.onPageChange(pagination.currentPage - 1)}
                     disabled={pagination.currentPage === 1}
                   >
                     Previous
                   </Button>
-                  <span data-text="page-info">
+                  <Text>
                     Page {pagination.currentPage} of {pagination.totalPages}
-                  </span>
+                  </Text>
                   <Button
-                    variant="outline"
+                    outline
                     onClick={() => pagination.onPageChange(pagination.currentPage + 1)}
                     disabled={pagination.currentPage === pagination.totalPages}
                   >

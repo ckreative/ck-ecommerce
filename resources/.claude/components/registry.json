@@ -1,0 +1,182 @@
+{
+  "components": {
+    "Button": {
+      "id": "button",
+      "category": "ui",
+      "source": "catalyst",
+      "path": "resources/js/catalyst/button.jsx",
+      "exports": {
+        "named": ["Button"],
+        "default": null
+      },
+      "props": {
+        "children": {
+          "type": "ReactNode",
+          "required": false
+        },
+        "variant": {
+          "type": "enum",
+          "values": ["primary", "secondary", "outline", "ghost"],
+          "required": false
+        },
+        "disabled": {
+          "type": "boolean",
+          "required": false
+        }
+      }
+    },
+    "Input": {
+      "id": "input",
+      "category": "ui",
+      "source": "catalyst",
+      "path": "resources/js/catalyst/input.jsx",
+      "exports": {
+        "named": ["Input"],
+        "default": null
+      },
+      "props": {
+        "type": {
+          "type": "string",
+          "required": false
+        },
+        "value": {
+          "type": "string",
+          "required": false
+        },
+        "onChange": {
+          "type": "function",
+          "required": false
+        }
+      }
+    },
+    "Heading": {
+      "id": "heading",
+      "category": "ui",
+      "source": "catalyst",
+      "path": "resources/js/catalyst/heading.jsx",
+      "exports": {
+        "named": ["Heading"],
+        "default": null
+      },
+      "props": {
+        "children": {
+          "type": "ReactNode",
+          "required": true
+        }
+      }
+    },
+    "Text": {
+      "id": "text",
+      "category": "ui",
+      "source": "catalyst",
+      "path": "resources/js/catalyst/text.jsx",
+      "exports": {
+        "named": ["Text"],
+        "default": null
+      },
+      "props": {
+        "children": {
+          "type": "ReactNode",
+          "required": true
+        }
+      }
+    },
+    "Checkbox": {
+      "id": "checkbox",
+      "category": "ui",
+      "source": "catalyst",
+      "path": "resources/js/catalyst/checkbox.jsx",
+      "exports": {
+        "named": ["Checkbox", "CheckboxField"],
+        "default": null
+      },
+      "props": {
+        "checked": {
+          "type": "boolean",
+          "required": false
+        },
+        "onChange": {
+          "type": "function",
+          "required": false
+        }
+      }
+    },
+    "Field": {
+      "id": "field",
+      "category": "ui",
+      "source": "catalyst",
+      "path": "resources/js/catalyst/fieldset.jsx",
+      "exports": {
+        "named": ["Field", "Label"],
+        "default": null
+      },
+      "props": {
+        "children": {
+          "type": "ReactNode",
+          "required": true
+        }
+      }
+    }
+  },
+  "templates": {
+    "auth-template": {
+      "id": "auth-template",
+      "category": "page",
+      "name": "Authentication Template",
+      "description": "Template for authentication forms",
+      "path": "resources/js/templates/AuthTemplate.tsx",
+      "slots": {
+        "logo": {
+          "name": "logo",
+          "required": false,
+          "allowedComponents": ["*"]
+        },
+        "fields": {
+          "name": "fields",
+          "required": true,
+          "allowedComponents": ["Input", "Checkbox", "Field", "Label"]
+        }
+      },
+      "props": {
+        "title": {
+          "type": "string",
+          "required": true
+        },
+        "subtitle": {
+          "type": "string",
+          "required": false
+        },
+        "status": {
+          "type": "string",
+          "required": false
+        },
+        "fields": {
+          "type": "array",
+          "required": true
+        },
+        "submitLabel": {
+          "type": "string",
+          "required": true
+        },
+        "processing": {
+          "type": "boolean",
+          "required": true
+        },
+        "onSubmit": {
+          "type": "function",
+          "required": true
+        },
+        "showLogo": {
+          "type": "boolean",
+          "required": false
+        }
+      }
+    }
+  },
+  "rules": {
+    "strictMode": false,
+    "allowUnregisteredComponents": true,
+    "requireTemplateUsage": false
+  },
+  "strictMode": false
+}

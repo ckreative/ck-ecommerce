@@ -20,6 +20,7 @@ import type { StatData, ActionData, ColumnDefinition } from '@/templates/types'
 
 interface Shop {
   id: string
+  slug: string
   name: string
   type: 'shop' | 'mini-shop'
   logo?: string
@@ -31,6 +32,7 @@ interface Shop {
 interface OrganizationDashboardProps {
   organization: {
     id: string
+    slug: string
     name: string
   }
   shops: Shop[]

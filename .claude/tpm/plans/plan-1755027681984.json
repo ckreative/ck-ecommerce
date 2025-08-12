@@ -1,0 +1,237 @@
+{
+  "id": "plan-1755027681984",
+  "timestamp": "2025-08-12T19:41:21.984Z",
+  "analysis": {
+    "timestamp": "2025-08-12T19:41:21.981Z",
+    "originalRequest": "Implement the edit product screen. Need to create the Edit.tsx component in Shop/Products, update the controller to fetch and update product data, and ensure it uses Catalyst UI components with proper form validation.",
+    "context": {
+      "autoApprove": false
+    },
+    "classification": "feature",
+    "intent": "implement_new_feature",
+    "scope": "full_stack",
+    "risks": [
+      "May affect existing functionality"
+    ],
+    "dependencies": [
+      "Assets must be rebuilt"
+    ],
+    "estimatedTime": "30-60 minutes",
+    "requiredAgents": [
+      "orchestrator",
+      "feature-fsa"
+    ],
+    "affectedDomains": [
+      "shop",
+      "product"
+    ]
+  },
+  "phases": [
+    {
+      "phase": 1,
+      "name": "Discovery & Analysis",
+      "tasks": [
+        {
+          "name": "Generate codebase inventory",
+          "command": "node .claude/loaders/inventory.js",
+          "agent": "inventory-loader",
+          "critical": true
+        },
+        {
+          "name": "Analyze existing patterns",
+          "command": "node .claude/modes/orchestrator.js --feature=the --requirements=basic --analyze-only",
+          "agent": "orchestrator",
+          "critical": true
+        }
+      ]
+    },
+    {
+      "phase": 2,
+      "name": "Schema & Data Layer",
+      "tasks": [
+        {
+          "name": "Create migration",
+          "command": "node .claude/modes/feature-fsa.js --mode=migration --feature=the",
+          "agent": "feature-fsa",
+          "critical": true
+        },
+        {
+          "name": "Generate model and factory",
+          "command": "node .claude/modes/feature-fsa.js --mode=model --feature=the",
+          "agent": "feature-fsa",
+          "critical": true
+        },
+        {
+          "name": "Run migration dry-run",
+          "command": "php artisan migrate --dry-run",
+          "agent": "system",
+          "critical": true
+        }
+      ]
+    },
+    {
+      "phase": 3,
+      "name": "Business Logic Layer",
+      "tasks": [
+        {
+          "name": "Create repository",
+          "command": "node .claude/modes/feature-fsa.js --mode=repository --feature=the",
+          "agent": "feature-fsa",
+          "critical": false
+        },
+        {
+          "name": "Create service layer",
+          "command": "node .claude/modes/feature-fsa.js --mode=service --feature=the",
+          "agent": "feature-fsa",
+          "critical": false
+        }
+      ]
+    },
+    {
+      "phase": 4,
+      "name": "API & Controllers",
+      "tasks": [
+        {
+          "name": "Generate controller and routes",
+          "command": "node .claude/modes/feature-fsa.js --mode=controller --feature=the",
+          "agent": "feature-fsa",
+          "critical": true
+        },
+        {
+          "name": "Create API resources",
+          "command": "node .claude/modes/feature-fsa.js --mode=resource --feature=the",
+          "agent": "feature-fsa",
+          "critical": false
+        },
+        {
+          "name": "Verify routes",
+          "command": "php artisan route:list --compact",
+          "agent": "system",
+          "critical": false
+        }
+      ]
+    },
+    {
+      "phase": 5,
+      "name": "User Interface",
+      "tasks": [
+        {
+          "name": "Create React components",
+          "command": "node .claude/modes/feature-fsa.js --mode=ui --feature=the",
+          "agent": "feature-fsa",
+          "critical": true
+        },
+        {
+          "name": "Build assets",
+          "command": "npm run build",
+          "agent": "system",
+          "critical": true
+        },
+        {
+          "name": "Take screenshot for verification",
+          "command": "node /tmp/check-the.mjs",
+          "agent": "visual-qa",
+          "critical": false
+        }
+      ]
+    },
+    {
+      "phase": 6,
+      "name": "Testing & Validation",
+      "tasks": [
+        {
+          "name": "Generate tests",
+          "command": "node .claude/modes/feature-fsa.js --mode=tests --feature=the",
+          "agent": "feature-fsa",
+          "critical": true
+        },
+        {
+          "name": "Run PHP tests",
+          "command": "php artisan test --filter=the",
+          "agent": "system",
+          "critical": true
+        },
+        {
+          "name": "Run JavaScript tests",
+          "command": "npm test -- the",
+          "agent": "system",
+          "critical": false
+        },
+        {
+          "name": "Run guardrail validations",
+          "command": "node .claude/guardrails/validator.js",
+          "agent": "validator",
+          "critical": true
+        }
+      ]
+    },
+    {
+      "phase": 7,
+      "name": "Documentation & Finalization",
+      "tasks": [
+        {
+          "name": "Generate documentation",
+          "command": "node .claude/modes/feature-fsa.js --mode=docs --feature=the",
+          "agent": "feature-fsa",
+          "critical": false
+        },
+        {
+          "name": "Create PR if requested",
+          "command": "gh pr create --title \"feat: the\" --body \"Auto-generated\"",
+          "agent": "system",
+          "critical": false
+        }
+      ]
+    }
+  ],
+  "guardrails": [
+    {
+      "name": "Code Quality",
+      "check": "npm run lint && ./vendor/bin/phpstan analyse",
+      "required": true,
+      "phase": "post-implementation"
+    },
+    {
+      "name": "Test Coverage",
+      "check": "php artisan test --coverage --min=70",
+      "required": true,
+      "phase": "post-implementation"
+    },
+    {
+      "name": "Documentation",
+      "check": "ls docs/features/*.md",
+      "required": false,
+      "phase": "post-implementation"
+    },
+    {
+      "name": "Visual Regression",
+      "check": "node /tmp/visual-check.mjs",
+      "required": false,
+      "phase": "post-implementation"
+    }
+  ],
+  "rollback": {
+    "strategy": "automatic",
+    "triggers": [
+      "test_failure",
+      "guardrail_failure",
+      "critical_error"
+    ],
+    "actions": [
+      {
+        "name": "Restore git state",
+        "command": "git stash"
+      },
+      {
+        "name": "Rebuild assets from last known good",
+        "command": "git checkout HEAD -- public/build && npm run build"
+      }
+    ]
+  },
+  "approval": {
+    "required": true,
+    "approved": false,
+    "approvedBy": null,
+    "approvedAt": null
+  }
+}

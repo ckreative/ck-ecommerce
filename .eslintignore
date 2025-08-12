@@ -1,0 +1,17 @@
+node_modules/
+vendor/
+public/
+storage/
+bootstrap/cache/
+.claude/agents/scripts/
+*.config.js
+vite.config.js
+postcss.config.js
+tailwind.config.js
+resources/js/catalyst/
+database/
+tests/
+*.md
+*.json
+*.lock
+.env*

@@ -51,12 +51,12 @@ export default function ShopLayout({ children, organization, shop }) {
       navbar={
         <Navbar>
           <NavbarSection>
-            <NavbarItem href={`/org/${organization.slug}`} aria-label="Back to Organization">
+            <NavbarItem href={`/org/${organization.id}`} aria-label="Back to Organization">
               <ArrowLeftIcon />
             </NavbarItem>
             <nav className="flex items-center gap-2 px-3" aria-label="Breadcrumb">
               <Link 
-                href={`/org/${organization.slug}`} 
+                href={`/org/${organization.id}`} 
                 className="text-sm text-zinc-500 hover:text-zinc-700 dark:hover:text-zinc-300 transition-colors hidden sm:inline"
                 title={`Back to ${organization.name} dashboard`}
               >
@@ -85,7 +85,7 @@ export default function ShopLayout({ children, organization, shop }) {
           </NavbarSection>
           <NavbarSpacer />
           <NavbarSection>
-            <NavbarItem href={`/org/${organization.slug}/shop/${shop.slug}/notifications`}>
+            <NavbarItem href={`/org/${organization.id}/shop/${shop.id}/notifications`}>
               <BellIcon />
             </NavbarItem>
             <Dropdown>
@@ -97,12 +97,12 @@ export default function ShopLayout({ children, organization, shop }) {
                   <UserCircleIcon />
                   <DropdownLabel>My profile</DropdownLabel>
                 </DropdownItem>
-                <DropdownItem href={`/org/${organization.slug}/shop/${shop.slug}/settings`}>
+                <DropdownItem href={`/org/${organization.id}/shop/${shop.id}/settings`}>
                   <Cog8ToothIcon />
                   <DropdownLabel>Shop Settings</DropdownLabel>
                 </DropdownItem>
                 <DropdownDivider />
-                <DropdownItem href={`/org/${organization.slug}`}>
+                <DropdownItem href={`/org/${organization.id}`}>
                   <ArrowLeftIcon />
                   <DropdownLabel>Back to {organization.name}</DropdownLabel>
                 </DropdownItem>
@@ -147,12 +147,12 @@ export default function ShopLayout({ children, organization, shop }) {
                 <ChevronDownIcon />
               </DropdownButton>
               <DropdownMenu className="min-w-64" anchor="bottom start">
-                <DropdownItem href={`/org/${organization.slug}/shops`}>
+                <DropdownItem href={`/org/${organization.id}/shops`}>
                   <BuildingStorefrontIcon />
                   <DropdownLabel>Switch Shop</DropdownLabel>
                 </DropdownItem>
                 <DropdownDivider />
-                <DropdownItem href={`/org/${organization.slug}`}>
+                <DropdownItem href={`/org/${organization.id}`}>
                   <ArrowLeftIcon />
                   <DropdownLabel>Back to Organization</DropdownLabel>
                 </DropdownItem>
@@ -163,8 +163,8 @@ export default function ShopLayout({ children, organization, shop }) {
           <SidebarBody>
             <SidebarSection>
               <SidebarItem 
-                href={`/org/${organization.slug}/shop/${shop.slug}`}
-                current={window.location.pathname === `/org/${organization.slug}/shop/${shop.slug}`}
+                href={`/org/${organization.id}/shop/${shop.id}`}
+                current={window.location.pathname === `/org/${organization.id}/shop/${shop.id}`}
               >
                 <HomeIcon />
                 <SidebarLabel>Dashboard</SidebarLabel>
@@ -187,28 +187,28 @@ export default function ShopLayout({ children, organization, shop }) {
               {expandedSections.includes('commerce') && (
                 <>
                   <SidebarItem 
-                    href={`/org/${organization.slug}/shop/${shop.slug}/products`}
+                    href={`/org/${organization.id}/shop/${shop.id}/products`}
                     current={window.location.pathname.includes('/products')}
                   >
                     <ShoppingBagIcon />
                     <SidebarLabel>Products</SidebarLabel>
                   </SidebarItem>
                   <SidebarItem 
-                    href={`/org/${organization.slug}/shop/${shop.slug}/categories`}
+                    href={`/org/${organization.id}/shop/${shop.id}/categories`}
                     current={window.location.pathname.includes('/categories')}
                   >
                     <TagIcon />
                     <SidebarLabel>Categories</SidebarLabel>
                   </SidebarItem>
                   <SidebarItem 
-                    href={`/org/${organization.slug}/shop/${shop.slug}/orders`}
+                    href={`/org/${organization.id}/shop/${shop.id}/orders`}
                     current={window.location.pathname.includes('/orders')}
                   >
                     <ShoppingCartIcon />
                     <SidebarLabel>Orders</SidebarLabel>
                   </SidebarItem>
                   <SidebarItem 
-                    href={`/org/${organization.slug}/shop/${shop.slug}/customers`}
+                    href={`/org/${organization.id}/shop/${shop.id}/customers`}
                     current={window.location.pathname.includes('/customers')}
                   >
                     <UsersIcon />
@@ -221,21 +221,21 @@ export default function ShopLayout({ children, organization, shop }) {
             <SidebarSection>
               <SidebarHeading>Operations</SidebarHeading>
               <SidebarItem 
-                href={`/org/${organization.slug}/shop/${shop.slug}/shipping`}
+                href={`/org/${organization.id}/shop/${shop.id}/shipping`}
                 current={window.location.pathname.includes('/shipping')}
               >
                 <TruckIcon />
                 <SidebarLabel>Shipping</SidebarLabel>
               </SidebarItem>
               <SidebarItem 
-                href={`/org/${organization.slug}/shop/${shop.slug}/payments`}
+                href={`/org/${organization.id}/shop/${shop.id}/payments`}
                 current={window.location.pathname.includes('/payments')}
               >
                 <CreditCardIcon />
                 <SidebarLabel>Payments</SidebarLabel>
               </SidebarItem>
               <SidebarItem 
-                href={`/org/${organization.slug}/shop/${shop.slug}/reviews`}
+                href={`/org/${organization.id}/shop/${shop.id}/reviews`}
                 current={window.location.pathname.includes('/reviews')}
               >
                 <ChatBubbleBottomCenterTextIcon />
@@ -246,14 +246,14 @@ export default function ShopLayout({ children, organization, shop }) {
             <SidebarSection>
               <SidebarHeading>Analytics</SidebarHeading>
               <SidebarItem 
-                href={`/org/${organization.slug}/shop/${shop.slug}/analytics`}
+                href={`/org/${organization.id}/shop/${shop.id}/analytics`}
                 current={window.location.pathname.includes('/analytics')}
               >
                 <ChartBarIcon />
                 <SidebarLabel>Analytics</SidebarLabel>
               </SidebarItem>
               <SidebarItem 
-                href={`/org/${organization.slug}/shop/${shop.slug}/reports`}
+                href={`/org/${organization.id}/shop/${shop.id}/reports`}
                 current={window.location.pathname.includes('/reports')}
               >
                 <DocumentTextIcon />
@@ -265,7 +265,7 @@ export default function ShopLayout({ children, organization, shop }) {
 
             <SidebarSection>
               <SidebarItem 
-                href={`/org/${organization.slug}/shop/${shop.slug}/settings`}
+                href={`/org/${organization.id}/shop/${shop.id}/settings`}
                 current={window.location.pathname.includes('/settings')}
               >
                 <CogIcon />
@@ -295,12 +295,12 @@ export default function ShopLayout({ children, organization, shop }) {
                   <UserCircleIcon />
                   <DropdownLabel>My profile</DropdownLabel>
                 </DropdownItem>
-                <DropdownItem href={`/org/${organization.slug}/shop/${shop.slug}/settings`}>
+                <DropdownItem href={`/org/${organization.id}/shop/${shop.id}/settings`}>
                   <Cog8ToothIcon />
                   <DropdownLabel>Shop Settings</DropdownLabel>
                 </DropdownItem>
                 <DropdownDivider />
-                <DropdownItem href={`/org/${organization.slug}`}>
+                <DropdownItem href={`/org/${organization.id}`}>
                   <ArrowLeftIcon />
                   <DropdownLabel>Back to Organization</DropdownLabel>
                 </DropdownItem>

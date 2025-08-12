@@ -1,0 +1,115 @@
+# Project Profile - Lightweight project-specific configuration
+version: 1.0.0
+project:
+  name: CK E-commerce
+  type: multi-tenant-saas
+  description: Multi-tenant e-commerce admin dashboard
+  
+  domains:
+    - auth
+    - organization
+    - shop
+    - product
+    - order
+    - customer
+    - superadmin
+  
+  tenancy:
+    model: hierarchical
+    levels:
+      - super_admin
+      - organization
+      - shop
+    scoping:
+      automatic: true
+      middleware: tenant.scope
+  
+  rbac:
+    roles:
+      super_admin:
+        level: 0
+        can: ["*"]
+      admin:
+        level: 1
+        can: ["organization.*", "shop.create", "shop.read", "shop.update"]
+      shop_admin:
+        level: 2
+        can: ["shop.read", "shop.update", "product.*", "order.*", "customer.*"]
+      user:
+        level: 3
+        can: ["profile.*", "order.own.*"]
+    
+    policies:
+      enforce_on: [controllers, api, ui_actions]
+      cache_ttl: 3600
+  
+  features:
+    flags:
+      multi_currency: false
+      multi_language: false
+      inventory_tracking: true
+      customer_accounts: true
+      guest_checkout: true
+      email_notifications: true
+      sms_notifications: false
+      analytics_dashboard: true
+    
+    modules:
+      enabled:
+        - authentication
+        - organization_management
+        - shop_management
+        - product_catalog
+        - order_management
+        - customer_management
+        - reporting
+      planned:
+        - payment_processing
+        - shipping_integration
+        - tax_calculation
+        - promotions
+  
+  api:
+    versioning: uri  # uri | header | query
+    current_version: v1
+    rate_limiting:
+      enabled: true
+      default: 60/minute
+    authentication:
+      type: sanctum
+      token_expiry: 7200
+  
+  ui:
+    theme: dark
+    color_scheme: zinc
+    component_library: catalyst
+    layouts:
+      auth: AuthLayout
+      organization: OrganizationLayout
+      shop: ShopLayout
+      superadmin: SuperAdminLayout
+  
+  database:
+    default_connection: pgsql
+    tenant_connection: pgsql
+    cache_driver: redis
+    queue_driver: redis
+    session_driver: redis
+  
+  testing:
+    seeders:
+      development: DevelopmentSeeder
+      testing: TestingSeeder
+      demo: DemoSeeder
+    factories:
+      realistic_data: true
+      relationships: true
+    coverage:
+      minimum: 75
+      target: 85
+  
+  deployment:
+    environment: docker
+    orchestration: docker-compose
+    ci_cd: github-actions
+    monitoring: telescope

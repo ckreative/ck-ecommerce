@@ -1,0 +1,262 @@
+openapi: 3.0.3
+info:
+  title: E-Commerce Admin API
+  description: |
+    Multi-tenant e-commerce administration API for managing organizations, shops, and users.
+    
+    ## Authentication
+    This API uses Bearer token authentication via Laravel Sanctum. Include the token in the Authorization header:
+    ```
+    Authorization: Bearer {your-token}
+    ```
+    
+    ## Rate Limiting
+    API endpoints are rate limited to 60 requests per minute per authenticated user.
+    
+    ## Pagination
+    List endpoints support pagination with `page` and `per_page` query parameters.
+  version: 1.0.0
+  contact:
+    name: API Support
+    email: api@example.com
+  license:
+    name: MIT
+    url: https://opensource.org/licenses/MIT
+
+servers:
+  - url: http://localhost:8080/api/v1
+    description: Local development
+  - url: https://api.example.com/v1
+    description: Production
+
+tags:
+  - name: Authentication
+    description: User authentication and authorization
+  - name: Organizations
+    description: Organization management operations
+  - name: Shops
+    description: Shop management operations
+  - name: Users
+    description: User management operations
+  - name: Profile
+    description: User profile operations
+  - name: Admin
+    description: Super admin operations
+
+security:
+  - bearerAuth: []
+
+paths:
+  # Authentication
+  /login:
+    $ref: './paths/auth.yaml#/login'
+  /register:
+    $ref: './paths/auth.yaml#/register'
+  /logout:
+    $ref: './paths/auth.yaml#/logout'
+  /user:
+    $ref: './paths/auth.yaml#/user'
+  /forgot-password:
+    $ref: './paths/auth.yaml#/forgot-password'
+  /reset-password:
+    $ref: './paths/auth.yaml#/reset-password'
+  
+  # Profile
+  /profile:
+    $ref: './paths/profile.yaml#/profile'
+  /profile/password:
+    $ref: './paths/profile.yaml#/password'
+  
+  # Organizations
+  /organizations:
+    $ref: './paths/organizations.yaml#/organizations'
+  /organizations/{id}:
+    $ref: './paths/organizations.yaml#/organization'
+  /organizations/{id}/shops:
+    $ref: './paths/organizations.yaml#/organizationShops'
+  /organizations/{id}/users:
+    $ref: './paths/organizations.yaml#/organizationUsers'
+  /organizations/{id}/stats:
+    $ref: './paths/organizations.yaml#/organizationStats'
+  /organizations/{id}/settings:
+    $ref: './paths/organizations.yaml#/organizationSettings'
+  
+  # Shops
+  /shops:
+    $ref: './paths/shops.yaml#/shops'
+  /shops/{id}:
+    $ref: './paths/shops.yaml#/shop'
+  /shops/{id}/products:
+    $ref: './paths/shops.yaml#/shopProducts'
+  /shops/{id}/orders:
+    $ref: './paths/shops.yaml#/shopOrders'
+  /shops/{id}/customers:
+    $ref: './paths/shops.yaml#/shopCustomers'
+  /shops/{id}/stats:
+    $ref: './paths/shops.yaml#/shopStats'
+  /shops/{id}/settings:
+    $ref: './paths/shops.yaml#/shopSettings'
+  
+  # Users
+  /users:
+    $ref: './paths/users.yaml#/users'
+  /users/{id}:
+    $ref: './paths/users.yaml#/user'
+  /users/{id}/activate:
+    $ref: './paths/users.yaml#/userActivate'
+  /users/{id}/deactivate:
+    $ref: './paths/users.yaml#/userDeactivate'
+  /users/{id}/role:
+    $ref: './paths/users.yaml#/userRole'
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: Laravel Sanctum Bearer token
+  
+  schemas:
+    # Common schemas
+    UUID:
+      $ref: './schemas/common.yaml#/UUID'
+    Timestamp:
+      $ref: './schemas/common.yaml#/Timestamp'
+    Error:
+      $ref: './schemas/common.yaml#/Error'
+    ValidationError:
+      $ref: './schemas/common.yaml#/ValidationError'
+    PaginationMeta:
+      $ref: './schemas/common.yaml#/PaginationMeta'
+    PaginationLinks:
+      $ref: './schemas/common.yaml#/PaginationLinks'
+    
+    # Domain schemas
+    Organization:
+      $ref: './schemas/organization.yaml#/Organization'
+    OrganizationInput:
+      $ref: './schemas/organization.yaml#/OrganizationInput'
+    OrganizationCollection:
+      $ref: './schemas/organization.yaml#/OrganizationCollection'
+    
+    Shop:
+      $ref: './schemas/shop.yaml#/Shop'
+    ShopInput:
+      $ref: './schemas/shop.yaml#/ShopInput'
+    ShopCollection:
+      $ref: './schemas/shop.yaml#/ShopCollection'
+    
+    User:
+      $ref: './schemas/user.yaml#/User'
+    UserInput:
+      $ref: './schemas/user.yaml#/UserInput'
+    UserCollection:
+      $ref: './schemas/user.yaml#/UserCollection'
+    
+    LoginRequest:
+      $ref: './schemas/auth.yaml#/LoginRequest'
+    LoginResponse:
+      $ref: './schemas/auth.yaml#/LoginResponse'
+    RegisterRequest:
+      $ref: './schemas/auth.yaml#/RegisterRequest'
+  
+  parameters:
+    PathId:
+      name: id
+      in: path
+      required: true
+      description: Resource UUID
+      schema:
+        type: string
+        format: uuid
+        example: "550e8400-e29b-41d4-a716-446655440000"
+    
+    QueryPage:
+      name: page
+      in: query
+      description: Page number
+      schema:
+        type: integer
+        minimum: 1
+        default: 1
+    
+    QueryPerPage:
+      name: per_page
+      in: query
+      description: Items per page
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 100
+        default: 15
+    
+    QuerySort:
+      name: sort
+      in: query
+      description: Sort field
+      schema:
+        type: string
+        enum: [created_at, updated_at, name, email]
+        default: created_at
+    
+    QueryOrder:
+      name: order
+      in: query
+      description: Sort order
+      schema:
+        type: string
+        enum: [asc, desc]
+        default: desc
+    
+    QuerySearch:
+      name: search
+      in: query
+      description: Search query
+      schema:
+        type: string
+        minLength: 1
+        maxLength: 100
+  
+  responses:
+    BadRequest:
+      description: Bad request
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    
+    Unauthorized:
+      description: Unauthorized
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    
+    Forbidden:
+      description: Forbidden
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    
+    NotFound:
+      description: Resource not found
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    
+    ValidationError:
+      description: Validation error
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ValidationError'
+    
+    ServerError:
+      description: Internal server error
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'

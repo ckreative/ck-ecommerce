@@ -1,0 +1,90 @@
+{
+  "root": true,
+  "env": {
+    "browser": true,
+    "es2021": true,
+    "node": true
+  },
+  "extends": [
+    "eslint:recommended",
+    "plugin:react/recommended",
+    "plugin:react-hooks/recommended",
+    "plugin:@typescript-eslint/recommended",
+    "plugin:jsx-a11y/recommended"
+  ],
+  "parser": "@typescript-eslint/parser",
+  "parserOptions": {
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "ecmaFeatures": {
+      "jsx": true
+    },
+    "project": "./tsconfig.json"
+  },
+  "plugins": [
+    "react",
+    "react-hooks",
+    "@typescript-eslint",
+    "jsx-a11y",
+    "strict-components"
+  ],
+  "settings": {
+    "react": {
+      "version": "detect"
+    }
+  },
+  "rules": {
+    "react/react-in-jsx-scope": "off",
+    "react/prop-types": "off",
+    "@typescript-eslint/explicit-module-boundary-types": "off",
+    "@typescript-eslint/no-explicit-any": "warn",
+    
+    "strict-components/no-inline-styles": "error",
+    "strict-components/no-direct-tailwind": "error",
+    "strict-components/only-registry-components": "error",
+    "strict-components/require-template-usage": "error",
+    "strict-components/validate-component-props": "error",
+    "strict-components/no-unregistered-imports": "error"
+  },
+  "overrides": [
+    {
+      "files": ["*.tsx", "*.ts"],
+      "rules": {
+        "@typescript-eslint/no-unused-vars": [
+          "error",
+          {
+            "argsIgnorePattern": "^_",
+            "varsIgnorePattern": "^_"
+          }
+        ]
+      }
+    },
+    {
+      "files": ["resources/js/Pages/**/*.tsx"],
+      "rules": {
+        "strict-components/require-template-usage": "error"
+      }
+    },
+    {
+      "files": ["resources/js/components/registry/**/*.tsx"],
+      "rules": {
+        "strict-components/no-direct-tailwind": "off"
+      }
+    },
+    {
+      "files": ["resources/js/templates/**/*.tsx"],
+      "rules": {
+        "strict-components/only-registry-components": "error"
+      }
+    }
+  ],
+  "ignorePatterns": [
+    "node_modules/",
+    "vendor/",
+    "public/",
+    "storage/",
+    ".claude/",
+    "*.config.js",
+    "vite.config.js"
+  ]
+}

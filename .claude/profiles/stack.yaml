@@ -1,0 +1,115 @@
+# Stack Profile - Immutable configuration shared across all Laravel+Inertia+React projects
+version: 1.0.0
+stack:
+  backend:
+    framework: Laravel
+    version: "^12.0"
+    language: PHP
+    version_constraint: ">=8.3"
+    patterns:
+      controllers: app/Http/Controllers/{Domain}/{Name}Controller.php
+      models: app/Models/{Name}.php
+      services: app/Services/{Domain}/{Name}Service.php
+      repositories: app/Repositories/{Name}Repository.php
+      policies: app/Policies/{Name}Policy.php
+      requests: app/Http/Requests/{Domain}/{Name}Request.php
+      resources: app/Http/Resources/{Name}Resource.php
+      migrations: database/migrations/{timestamp}_{description}.php
+      factories: database/factories/{Name}Factory.php
+      seeders: database/seeders/{Name}Seeder.php
+      tests:
+        unit: tests/Unit/{Domain}/{Name}Test.php
+        feature: tests/Feature/{Domain}/{Name}Test.php
+    conventions:
+      uuid_primary_keys: true
+      soft_deletes: true
+      timestamps: true
+      repository_pattern: true
+      service_layer: true
+      thin_controllers: true
+  
+  frontend:
+    framework: React
+    version: "^18.0"
+    bridge: Inertia.js
+    language: TypeScript
+    bundler: Vite
+    patterns:
+      pages: resources/js/Pages/{Domain}/{Name}.{tsx|jsx}
+      components: resources/js/Components/{Category}/{Name}.{tsx|jsx}
+      layouts: resources/js/Layouts/{Name}Layout.{tsx|jsx}
+      hooks: resources/js/hooks/use{Name}.{ts|js}
+      utils: resources/js/lib/{category}.{ts|js}
+      types: resources/js/types/{domain}.ts
+      schemas: resources/js/schemas/{domain}.ts
+    conventions:
+      strict_component_registry: true
+      no_inline_styles: true
+      template_based_pages: true
+      typescript_required: true
+  
+  testing:
+    backend:
+      framework: PHPUnit
+      coverage_min: 80
+      groups: [unit, feature, integration, api, database]
+    frontend:
+      framework: Vitest
+      coverage_min: 70
+      groups: [unit, component, integration]
+    e2e:
+      framework: Playwright
+      browsers: [chromium, firefox]
+  
+  database:
+    driver: PostgreSQL
+    version: ">=15"
+    conventions:
+      uuid_v4: true
+      indexes_on_foreign_keys: true
+      composite_indexes: true
+  
+  styling:
+    framework: TailwindCSS
+    version: "^3.0"
+    ui_library: Catalyst
+    theme: zinc-dark
+    conventions:
+      no_arbitrary_values: true
+      component_classes_only: true
+
+quality:
+  linting:
+    php:
+      tool: PHPStan
+      level: 8
+      rules_file: phpstan.neon
+    javascript:
+      tool: ESLint
+      config: .eslintrc.json
+      plugins: [strict-components]
+  formatting:
+    php:
+      tool: Laravel Pint
+      preset: laravel
+    javascript:
+      tool: Prettier
+      config: .prettierrc
+  
+guardrails:
+  migrations:
+    require_down_method: true
+    dry_run_required: true
+    no_destructive_without_backup: true
+  
+  security:
+    require_policy_checks: true
+    require_auth_middleware: true
+    csrf_protection: true
+    xss_prevention: true
+  
+  performance:
+    prevent_n_plus_one: true
+    require_eager_loading: true
+    pagination_required: true
+    cache_strategy_required: true
